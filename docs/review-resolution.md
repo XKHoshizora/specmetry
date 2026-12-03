@@ -13735,3 +13735,81 @@ Review 158 §6 列出的四份本机输出（`outputs/` 下）：
   - 运行、作业与 artifact 的元数据（`run.json`、`jobs.json`、`artifacts.json`）；
   - `ARTIFACTS.sha256`（解包之后每个成员的 SHA-256）、`SHA256SUMS` 与 README。
 - **换行规则**：如果原样的字节会被仓库的换行规则（`* text=auto eol=lf`）改写，就在该目录加入只作用于该目录的 `.gitattributes`（`-text`），使提交的字节等于下载的字节。
+
+## 213．首次正式运行 run 46941725474 的结果与证据归档：三个作业都是结论 2（未完成），没有与候选比较
+
+本节在运行之后追加，所在的记录分支与 §212 相同。运行分支 `evidence/c9-run-1` 只推送了一次，之后没有再推送，也没有删除。没有重跑、修复、清缓存、换版本、加时或其他实验。证据与核对的细节见 [`docs/evidence/wp2.5-c9-run-1/run-46941725474/README.md`](evidence/wp2.5-c9-run-1/run-46941725474/README.md)。
+
+**推送之前的最后核对**（§212 的执行安排）：
+- 远程 `master` 为 C；
+- 没有以 `evidence` 开头的分支或标签，`c9-evidence.yml` 没有任何运行；
+- C 的树为 T，工具模块子树与三个 workflow 的 blob 都与 §212 的表相同；
+- 登记提交 `cff9d0c0ff048621ea554fc09310533406875017` 已推送到 `record/wp2.5-c9-run-1`，没有触发 workflow。
+
+**触发与运行**：
+
+| 项 | 内容 |
+|---|---|
+| 推送 | 2026-12-02T18:33:19Z（UTC），`git push origin 64a2951d161ac916f32860e7e3296468dc6456b0:refs/heads/evidence/c9-run-1`，没有 `--force`，返回 0；远程的 `evidence/c9-run-1` 为 `64a2951` |
+| 运行 | run 46941725474（`C-9 limited evidence`），run_number 1，attempt 1，`push`，head `64a2951`；2026-12-02T18:34:04Z ~ 18:35:29Z；**failure**，三个作业都是 failure；没有重跑。推送之后头几次按分支或按 workflow 列出运行都为空，从仓库的活动记录与不加过滤的运行列表才看到它；只是登记较慢，没有重复触发 |
+| 身份（三个作业） | HEAD = `GITHUB_SHA` = C，工作区干净；树 = T；工具模块子树 `755ffc0`；`c9-evidence.yml` 的 blob `a05145b`；`GITHUB_WORKFLOW_REF` 为 `XKHoshizora/specmetry/.github/workflows/c9-evidence.yml@refs/heads/evidence/c9-run-1`；`GITHUB_WORKFLOW_SHA` = C；记录中的 `GITHUB_SHA` = C |
+| 工具链与准备 | go1.27.3，`GOTOOLCHAIN=local`，setup-go 的缓存关闭。三个 `go` 的 SHA-256 与第二阶段的记录相同。Windows 的 F-1 步骤识别出 junction，两处 `go.exe` 的哈希相同，把目标的 bin 放到 PATH 最前。LE-4 的 `go mod download` 没有输出，之后工作区干净 |
+
+**结论**（按工具的结论行与限定取证计划 §7.1 的读法）：
+
+| 作业 | 配置 | 结论 | 失败项 | 未决 | 快照点上距 `D` 的余量 |
+|---|---|---|---|---|---|
+| ubuntu-latest | linux/amd64、linux/arm64 | **2 未完成** | 220（J-3 共 216，另有 K、S 未评估 4） | 0 | 113.22 s |
+| macos-latest | darwin/arm64、darwin/amd64 | **2 未完成** | 222（J-3 共 218，另有 4） | 0 | 109.22 s |
+| windows-latest | windows/amd64、windows/arm64 | **2 未完成** | 218（J-3 共 214，另有 4） | 0 | 108.23 s |
+
+- 每个作业的日志都有暂定结论行 `provisional 2 incomplete`、失败与未决项、各文件与 manifest 的哈希，以及唯一的终结行。测试进程以非零退出，Collect 步骤的退出码为 1，上传步骤成功。
+- 六个配置的检查结果相同：
+  - A1-a ~ A5、B1、B2、B3、B4 全部成立；
+  - **B5 失败**，只有 step 5 的 J-3；
+  - S（第三方的对象扫描）与 K（与候选的对照）没有进入。
+- 所以本次**没有发现，也没有与候选比较**：既不能说与候选一致，也不能说与候选不一致。按 §7.2 停下报告。
+- 18 次实际调用（三种调用 × 六个配置）都正常结束：
+  - 四个准入都成立，`Start` 与 `Wait` 都返回，退出码 0，没有信号，没有到期，没有终止请求；
+  - 故障与未知都为空，`Cmd` 与进程都被持有。
+- 对照：每个作业 118 个实例，Ubuntu 全部命中；macOS、Windows 各 109 个命中、9 个不适用（只在 Linux 上存在的 pidfd 变体，与第二阶段的适用表相同）。没有准备错误、清理错误或晚到。
+- **清理未知**：没有记录。没有到期，所以 darwin 与 Linux pidfd 的不发请求情形都没有发生。日志末尾 runner 的 “Cleaning up orphan processes” 之后没有列出进程；这只是观测，不是已确认清理的证据，也不证明没有后代。
+- **额外下载（FR-1）**：三份日志中没有 `go: downloading`，也没有其他含 “downloading” 的行。
+- **审查的核对**：§6.3 的关联与 §6.5 的完整条件在三个作业上都成立，所以不降低结论。三个 ZIP 的字节数与 SHA-256 同时等于 API 的 `digest` 与上传步骤打印的值。
+
+**J-3 的原因（观察，未经审查，没有修复）**：
+- 全部 J-3 都是 step 5 的 “import outside standard library and x/sys”。
+- 导入方是标准库的 `crypto/*`、`net`、`net/http`、`net/http/internal/*`，以及 `vendor/golang.org/x/...` 下的包。
+- 被导入的是源码中写的 `golang.org/x/crypto`、`x/net`、`x/text` 下的 15 个路径，即 `GOROOT/src/vendor/` 下的包。
+- 工具的 step 5（`prototype/c9evidence/internal/cond/steps.go` 第 210 ~ 232 行）用源码中的原始导入字符串判定，没有先经过导入方的 `ImportMap`。
+- 实施计划 §12.10 第 5 步允许“标准库（含 `vendor/` 下的路径）”。同节写明，源码中的路径先经该包的 `ImportMap` 映射。
+- 本次第 3 种调用的原样输出中，`crypto/tls` 的 `ImportMap` 把 `golang.org/x/crypto/cryptobyte` 映射到 `vendor/golang.org/x/crypto/cryptobyte`。
+- step 5 的单元测试与第二阶段的夹具都没有这类导入，所以这一分支在本次之前没有被真实输入走到。
+
+**证据的收取与归档**：
+- **目录**：`docs/evidence/wp2.5-c9-run-1/run-46941725474/`。
+- **原始材料**（GitHub API 交付的原样字节）：
+  - `run.json`、`jobs.json`、`artifacts.json`；
+  - 三份 `job-<runner>.log`；
+  - 三个 artifact 的原始 ZIP `c9evidence-records-<runner>.zip`。
+- **Claude Code 编写的文件**：
+  - `README.md`；
+  - `ARTIFACTS.sha256`：解包之后 15 个成员的 SHA-256；
+  - `SHA256SUMS`：本目录除它自己以外的全部文件；
+  - `.gitattributes`：`* -text`。Windows 的日志有 596 处 CRLF，ZIP 是二进制；这个文件使提交的字节等于下载的字节。
+- gh 2.105.0 拒绝输出含终端转义序列的日志，第一次收取因此在第一份日志处停止。第二次对全部调用加上 `--allow-escape-sequences`（只允许原样输出，不改变字节），写入新的空目录。两次取得的三份元数据逐字节相同；归档的文件都来自第二次。
+- 解包出的成员不另外提交，它们都在 ZIP 中。
+- 没有制作脱敏或重新打包的副本。原始材料中只有 runner 的路径与提交作者的公开信息，没有本机路径或私人邮箱。
+
+**待决事项**（交负责人；都不在本次授权之内）：
+1. **结论的处置**：三个作业的结论都是 2。是否按 §7.1 第 1 级的“工具自身的缺陷使结果不能解释”降为 1（无效），交独立审查。审查的核对只能降低结论。
+2. **step 5 与计划 §12.10 第 5 步的差距**：它是工具的缺陷，还是计划写法的歧义，交独立审查确认。
+   - 推荐：授权一个最小的定向修复，只修工具 step 5。判定之前，先经导入方的 `ImportMap` 映射，再把 `vendor/` 下的路径视为标准库；`golang.org/x/sys` 与 `"C"` 的规则不变。
+   - 同时补上标准库 vendor 导入的回归：有 `ImportMap` 的正例，没有映射而导入 `golang.org/x/...` 的反例。
+   - 经独立审查之后，另行决定新的固定对象与新的一次运行授权。LE-8 未采用，本次授权不延伸到修复之后的对象。
+3. **S 与 K 在真实 R 上没有运行过**：修复之后，第三方的对象扫描（含 `modernc.org/libc`）在 120 秒预算内的耗时与结果，仍然未知。本次快照点之前用了约 7 ~ 12 秒。
+4. **收取方法**：gh 拒绝含转义序列的日志。推荐在之后的收取中写明 `--allow-escape-sequences`，或改用其他逐字节的下载方式。这只是方法的记录，不改变计划 §12.6 的规则。
+5. **E-10 (ii)**：FR-3 的接受只用于本次固定对象的这一次运行，已经用掉。新的运行须重新决定。
+6. **§182 的用户名路径**：继续单独待决。
+
+**边界**：本次不批准精确例外，不宣布任何 G 项满足，不授权第三批的生产实施或 WP2.5／M2 的验收。结论 2 不是“与候选一致”或“与候选不一致”的发现。运行记录 PR 只用于审查，不合并。
