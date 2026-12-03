@@ -59,6 +59,26 @@ type Pkg struct {
 	GoFiles    []string // as the third call reported (analysis condition)
 	CgoFiles   []string
 	Src        Source
+	// Resolution is this importer's own import resolution in this
+	// configuration's third call; step 5 uses it for the imports its
+	// ImportMap maps (B-159-1). Nil for repository directories.
+	Resolution *Resolution
+}
+
+// Resolution is one importer's resolution as the third call listed it.
+type Resolution struct {
+	Imports   []string          // the resolved import paths
+	ImportMap map[string]string // source path -> resolved path (non-identity only)
+}
+
+// Listed is one entry of a configuration's package table (the third call),
+// for the identity of a mapped import's target.
+type Listed struct {
+	Standard  bool
+	HasModule bool
+	Dir       string
+	// Duplicate: the import path was listed more than once.
+	Duplicate bool
 }
 
 // Condition is one build condition.
