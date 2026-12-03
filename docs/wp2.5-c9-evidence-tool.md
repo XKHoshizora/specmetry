@@ -1,6 +1,6 @@
 # WP2.5 第三批：C-9 限定取证工具第一阶段的实现记录
 
-> 状态：**第一阶段实现记录（test-only 的独立模块；不合并，不进行正式取证）**（2026-11-14，review-resolution §190）。审查 147 为技术 NO-GO（B-147-1 ~ 4）；定向修复在 PR #56 内进行（§191），待修复之后由 Review 148 复审。审查 148 关闭 B-147-2、B-147-3，B-147-1 尚余 R-a／R-b／R-c（R-a 与 B-147-4 共用），只授权这三个接点的定向修复（§192）；修复见 §9（已修复，待 Review 149 复审）。第一阶段旧测试 `TestWriterExpiresMidway` 的最小修正另经 §193 授权，见 §9.7，与 §192 的修复一起待 Review 149 复审。审查 149 关闭 R-a、R-b 与 B-147-4，认可该测试修正，B-147-1 只余 R-c/P，只授权它的修复（§194）；修复见 §10（R-c/P 已修复，待 Review 150 独立复审）。审查 150 认定 R-c/P、R-c 与 B-147-1 在受审的第一阶段范围内关闭，第一阶段技术 GO，负责人条件授权以 merge commit 合并 PR #56（§195；上文“不合并”是 §190 时的状态）；N-150-1 的覆盖描述已在 §10.2 更正，测试收尾留作后续事项，见 §10.6。真实调用、正式取证与第三批的生产实施仍未授权。PR #56 已合并为 `cd44f67`（§196）；N-150-1 在独立分支上处理，见 §11（待独立复审）；审查 151 为 NO-GO（B-151-1，测试侧），只授权测试侧的修复（§197）；修复见 §12（B-151-1 已修复，N-150-1 与 N-151-1 已处理，待 Review 152 独立复审）。审查 152 关闭 B-151-1，N-151-1 完成，N-150-1 在原 37 项／49 个实例的限定范围内关闭；新增的到期对照有独立的阻塞 B-152-1，只授权它的测试侧修复与 N-152-1 的精化（§198）；修复见 §13（B-152-1 已修复，N-152-1 已精化，待 Review 153 独立复审）。审查 153 认定 B-152-1 关闭、N-152-1 完成，B-151-1、N-151-1 与限定范围的 N-150-1 保持关闭，PR #57 技术 GO；负责人条件授权以 merge commit 合并 PR #57（§199；上文“待 Review 153 独立复审”是 §198 时的状态），见 §13.7。之后：PR #57 已合并为 `09e81ee`；第二阶段的限定实施与测试获授权，记录见 [第二阶段记录](wp2.5-c9-evidence-phase2.md)（§200）；本文第一阶段的内容不变。第二阶段已实施（§201）：LC-9 由占位改为 20 个变体；第一阶段的 `internal/collect/guard.go` 增加 `LookPath` 原始结果的记录（规则不变），`internal/chain/walkthrough_test.go` 的 `manifestCloseLate` 补上一项测试前提，`TestJobPhase1IsInvalid` 改为 `TestJobEveryControl`；见第二阶段记录 §9.2。按审查 154、155 的修复同样不改第一阶段的内容（§202 ~ §206；第二阶段记录 §10 ~ §12）。之后，首次正式取证的准备在 `c9-evidence.yml` 中加入 Windows 的 PATH 安排（F-1）与身份的打印，见 §2.8 末尾（§207；按 Review 157 精化，§208、§209；按 Review 158 收尾，§210、§211）。
+> 状态：**第一阶段实现记录（test-only 的独立模块；不合并，不进行正式取证）**（2026-11-14，review-resolution §190）。审查 147 为技术 NO-GO（B-147-1 ~ 4）；定向修复在 PR #56 内进行（§191），待修复之后由 Review 148 复审。审查 148 关闭 B-147-2、B-147-3，B-147-1 尚余 R-a／R-b／R-c（R-a 与 B-147-4 共用），只授权这三个接点的定向修复（§192）；修复见 §9（已修复，待 Review 149 复审）。第一阶段旧测试 `TestWriterExpiresMidway` 的最小修正另经 §193 授权，见 §9.7，与 §192 的修复一起待 Review 149 复审。审查 149 关闭 R-a、R-b 与 B-147-4，认可该测试修正，B-147-1 只余 R-c/P，只授权它的修复（§194）；修复见 §10（R-c/P 已修复，待 Review 150 独立复审）。审查 150 认定 R-c/P、R-c 与 B-147-1 在受审的第一阶段范围内关闭，第一阶段技术 GO，负责人条件授权以 merge commit 合并 PR #56（§195；上文“不合并”是 §190 时的状态）；N-150-1 的覆盖描述已在 §10.2 更正，测试收尾留作后续事项，见 §10.6。真实调用、正式取证与第三批的生产实施仍未授权。PR #56 已合并为 `cd44f67`（§196）；N-150-1 在独立分支上处理，见 §11（待独立复审）；审查 151 为 NO-GO（B-151-1，测试侧），只授权测试侧的修复（§197）；修复见 §12（B-151-1 已修复，N-150-1 与 N-151-1 已处理，待 Review 152 独立复审）。审查 152 关闭 B-151-1，N-151-1 完成，N-150-1 在原 37 项／49 个实例的限定范围内关闭；新增的到期对照有独立的阻塞 B-152-1，只授权它的测试侧修复与 N-152-1 的精化（§198）；修复见 §13（B-152-1 已修复，N-152-1 已精化，待 Review 153 独立复审）。审查 153 认定 B-152-1 关闭、N-152-1 完成，B-151-1、N-151-1 与限定范围的 N-150-1 保持关闭，PR #57 技术 GO；负责人条件授权以 merge commit 合并 PR #57（§199；上文“待 Review 153 独立复审”是 §198 时的状态），见 §13.7。之后：PR #57 已合并为 `09e81ee`；第二阶段的限定实施与测试获授权，记录见 [第二阶段记录](wp2.5-c9-evidence-phase2.md)（§200）；本文第一阶段的内容不变。第二阶段已实施（§201）：LC-9 由占位改为 20 个变体；第一阶段的 `internal/collect/guard.go` 增加 `LookPath` 原始结果的记录（规则不变），`internal/chain/walkthrough_test.go` 的 `manifestCloseLate` 补上一项测试前提，`TestJobPhase1IsInvalid` 改为 `TestJobEveryControl`；见第二阶段记录 §9.2。按审查 154、155 的修复同样不改第一阶段的内容（§202 ~ §206；第二阶段记录 §10 ~ §12）。之后，首次正式取证的准备在 `c9-evidence.yml` 中加入 Windows 的 PATH 安排（F-1）与身份的打印，见 §2.8 末尾（§207；按 Review 157 精化，§208、§209；按 Review 158 收尾，§210、§211）。Review 159 确认 step 5 的包身份问题 B-159-1 为工具实现缺陷；定向修复的登记见 §14（review-resolution §214、§215），写代码之前提交。
 >
 > - 依据：[限定取证计划](wp2.5-c9-limited-evidence-plan.md)（PR #55 合并为 `9137279`），[G-4 方法记录](wp2.5-c9-exception-identity-method.md)，[实施计划](wp2.5-implementation-plan.md) §12.9 ~ §12.14，[决策稿](wp2.5-c9-dependency-exception-draft.md) §2.3、§2.7。
 > - 本文写定计划 §8.1 要求在实现中固定、在固定实现的审查中核对的事项，并逐项列出没有实现、没有执行与依赖 E-10 (ii) 的部分。
@@ -1076,3 +1076,126 @@ B-152-1 记为“已修复”，N-152-1 记为“已精化”，都待 Review 15
   - 真实调用者、伪工具、平台控制协议、LC-9 与正式取证都没有实现或运行，没有运行分支，现有的 workflow 不变；
   - 没有宣布任何 G 项满足，没有批准精确例外；
   - 第三批的生产实施与 WP2.5 / M2 的验收都未授权。
+
+## 14. B-159-1 的定向修复：step 5 的包身份（2026-12-03；登记见 review-resolution §215，写代码之前提交）
+
+依据：[Review 159](reviews/codex-review-159.md) §5，负责人 2026-12-03 的授权（review-resolution §214 第 4 ~ 8 条）。授权在 PR #60 的合并核验与 master push CI 成功之后生效（§215）。本节在写代码之前提交；实施的结果追加在本节之后，不改写本节。
+
+### 14.1 起点与范围
+
+| 项 | 值 |
+|---|---|
+| 分支 | `fix/c9-b159-step5`，从核验之后的远程 `master` 开始 |
+| 起点 | `afaa7ca0fe893f6dda0388b6f34a3a381d0fcdcb`（PR #60 的合并提交），树 `b546a35e728b3a962a58274c91a78b65d0dae75c` |
+| 工具模块子树 | `755ffc0c2465959fa5528d07b5c079154e8e4feb`（与正式运行的 C 相同） |
+
+- **只处理 B-159-1**：B5 把包交给条件检查时，丢掉了导入方的解析关系。step 5 因此直接对源码中的原拼写判定，把标准库 vendored 的导入判为 J-3。
+- **要改的生产代码**只有三处：`internal/cond/cond.go`（类型）、`internal/cond/steps.go`（step 5）与 `internal/collect/b5.go`（填入）。
+- **测试**：`internal/cond` 的单元用例；`internal/controls` 中一个新的测试文件，经 `collect.Collect` 走实际的 B5 构造。
+- **不改**：
+  - 正式入口（`run/`）、正式与专用的 workflow；
+  - 实施计划 §12.10 的规则、候选清单、预算与 `spec` 的常量；
+  - 依赖；
+  - 解码、类型检查与 S、K 的代码；
+  - 既有的 LC 变体及其预期。
+
+### 14.2 最小方案（写代码之前写定）
+
+**数据的传递**（B5 → 条件检查）：
+- `cond.Pkg` 增加 `Resolution`：该导入方在**本配置**第 3 种调用中的 `Imports` 与 `ImportMap`，原样取自同一条 `decode.Package`。仓库的生产目录不设。
+- `cond.Input` 增加两项：
+  - `Table`：本配置第 3 种调用的包表。按 `ImportPath` 记 `Standard`、是否有 `Module`、`Dir`，以及这个路径是否出现了不止一次。
+  - `GOROOT`：第 1 种调用的 `GOROOT`。A1-c 已经核对它等于守卫的根。
+- B5 从同一个 `Result` 填入这些字段：`res.Packages`、`res.Env["GOROOT"]`，以及每个包自己的记录。
+- 生产文件的选择不变：每个条件仍用各自的 `Context` 分类。
+
+**step 5 对一条边的判定**：一条边是导入方 p 在条件 c 下编入的文件 n 中的一个导入，原拼写为 s。
+
+1. **s 为 `"C"`**：只在 `c.CgoEnabled` 时允许，与原规则相同。
+2. **p 的 `ImportMap` 有 s 这个键**，映射值为 t：这是需要 vendor 解析的边。下面每一项不成立，就各记一条 J-3：
+   1. p 是标准库的包。否则记 `mapped import of a non-standard importer`。固定的 Go 1.27.3 只对标准库的导入方做这一改写（`cmd/go/internal/modload/load.go` 的 `stdVendor`），x/sys 等非标准库导入方的映射没有受支持的机制。
+   2. t 等于 `vendor/` 加上 s。否则记 `mapped import is not the standard library vendor path`。这是 `stdVendor` 对非 `cmd` 标准库导入方的规则；`cmd/vendor` 与 fips140 的映射不受支持，一律失败。
+   3. t 在 p 的 `Imports` 中。否则记 `mapped import not in the importer's Imports`。
+   4. t 在 `Table` 中恰好出现一次。否则记 `mapped import target not listed` 或 `mapped import target listed more than once`。这一项不成立时，不做第 5、6 项。
+   5. 目标的 `Standard` 为真，且没有 `Module`。否则记 `mapped import target is not a standard library package`。
+   6. 目标的 `Dir`（经 `filepath.Clean`）等于 `GOROOT/src/<t>`；`GOROOT` 为空也算不等。否则记 `mapped import target directory differs`。
+
+   六项都成立才允许。
+3. **其余的边**：按原规则对原拼写判定。`IsStd(s)`，或 s 为 `golang.org/x/sys`、以 `golang.org/x/sys/` 开头，则允许；否则记原有的 J-3 `import outside standard library and x/sys`，`Detail` 仍是原拼写。
+
+**诊断**：
+- 每条失败的 `Item` 是导入方，`Site` 仍是 `step 5 <导入方> <文件> <条件>`；配置在记录的前缀中，与原来相同。
+- 第 2 条的失败，`Detail` 写为 `<原拼写> -> <映射值>`。目录不等时另附目标的 `Dir`。
+
+**不做的**：
+- 不从其他包或其他配置借用映射：`Resolution` 只是导入方自己在本配置中的记录。
+- 不凭 `vendor/` 前缀放行：映射值以 `vendor/` 开头只是第 2 条中的一项，其余各项仍须成立。原拼写本身以 `vendor/` 开头的导入，仍按原规则判定，与修复之前相同。
+- 不加 x/crypto、x/net、x/text 的白名单。
+- 不删除 J-3，不吞掉原有的错误。阶段门照旧：B5 有失败或未评估时，S、K 不进入。
+
+**跨变体的限定**：
+- 映射来自第 3 种调用，即本配置的 GOOS/GOARCH、`nowebui`、cgo=0 的包表。它被用于同一导入方、同一原拼写在两个生产变体中被编入的文件。
+- 依据：`stdVendor` 的结果只取决于导入方的路径、原拼写与固定 GOROOT 中目录的存在，与标签和 cgo 无关；目标的身份又在同一配置的包表中核对。
+- 所以，只在生产 cgo1 下编入、但同一个包已有该映射的文件（如 Linux 上的 `net/cgo_unix.go`），可以使用这条映射。
+- 包表不被当作完备的生产解析器。只在生产变体中出现、而 `ImportMap` 中没有键的拼写，按第 3 条判定：`golang.org/x/...` 仍是 J-3。
+- 原有的直接允许项不要求出现在 `Imports` 或包表中：标准库的拼写、x/sys 与 cgo1 中的 `"C"`。
+
+### 14.3 独立的预期（回归先写）
+
+**R-A：经实际 B5 的回归**（`internal/controls/regress159_test.go`）：
+- 用 LC5-0 的夹具（R_f 与依赖 Q）加一个夹具 GOROOT，经 `collect.Collect` 运行：伪调用、类型检查开启、候选为空。
+- 夹具 GOROOT 中有标准库包 `c9fix/s`、`c9fix/t` 与 `vendor/golang.org/x/c9fix/v`：
+  - `c9fix/s/s.go` 不导入任何包，声明主包使用的常量；
+  - `c9fix/s/a.go` 导入 `golang.org/x/c9fix/v`；
+  - `c9fix/s/c_cgo.go`（`//go:build cgo`）导入 `"C"`、`golang.org/x/c9fix/v`、`errors` 与 `golang.org/x/sys/unix`，只在生产 cgo1 下编入。
+- 主包导入 `c9fix/s` 与 Q。第 3 种调用的输出按 cmd/go 的形状构造：`c9fix/s` 的 `Imports` 含 `vendor/golang.org/x/c9fix/v`，`ImportMap` 为 `golang.org/x/c9fix/v → vendor/golang.org/x/c9fix/v`。
+
+| 用例 | 改动 | 修复之后的预期 | 修复之前（`afaa7ca`）的预测 |
+|---|---|---|---|
+| H1 健康 | 无 | B1 ~ B5、S、K 都进入且成立 | B5 失败：3 条原有的 J-3（`a.go` 在两个生产变体下、`c_cgo.go` 在 cgo1 下），S、K 未评估 → 用例失败 |
+| H2 只在 cgo1 下编入的文件 | 同 H1，另外核对 B5 的条件检查结果：`c_cgo.go` 只在 production-cgo1 的 `CgoFiles` 中，在分析条件与 cgo0 下都没有编入 | 这个文件的边确实被判定，而且没有失败 | 有 1 条 J-3 → 用例失败 |
+| N1 另一个包没有映射 | 加 `c9fix/t`：`t.go` 不导入 x，`t_cgo.go` 只在 cgo1 下导入 `golang.org/x/c9fix/v`；`t` 没有映射；主包也导入 `t` | B5 恰有 1 条原有的 J-3（`step 5 c9fix/t t_cgo.go production-cgo1`），`s` 不借给 `t`；S、K 未评估 | 另有 `s` 的 3 条 → 用例失败 |
+| N2 另一个配置没有映射 | 用该 GOOS 的第二个配置；`a.go` 改为 `a_<第一个配置的 GOARCH>.go`，第二个配置的 `s` 没有映射 | 第一个配置健康；第二个配置恰有 1 条原有的 J-3（`c_cgo.go`，cgo1），S、K 未评估 | 第一个配置有 3 条、第二个配置有 1 条 → 用例失败 |
+| N3 映射到域外的第三方 | `s` 的映射改为 `golang.org/x/c9fix/v → example.com/q`，`Imports` 含 Q | 三条边各记 3 条：vendor 路径、不是标准库、目录不等，共 9 条；S、K 未评估 | 3 条原有的 J-3 → 用例失败 |
+| N4 映射的目标缺失 | `s` 另有映射 `golang.org/x/c9fix/w → vendor/golang.org/x/c9fix/w`（不在 `Imports`，也不在包表中）；只有 `c_cgo.go` 导入 w | 恰有 2 条：不在 `Imports`、目标没有列出（`c_cgo.go`，cgo1） | 另有 v 的 3 条，w 记为原有的 J-3 → 用例失败 |
+| N5 目标的身份矛盾 | 目标 `vendor/golang.org/x/c9fix/v` 的 `Dir` 指向 GOROOT 之外的同样内容 | 三条边各记 1 条“目录不等”；S、K 未评估 | 3 条原有的 J-3 → 用例失败 |
+| N6 真正的第三方 | `s` 另有只在 cgo1 下编入的 `x_cgo.go`，导入 `example.com/x`（没有映射） | 恰有 1 条原有的 J-3（`x_cgo.go`，cgo1）；`errors`、x/sys、`"C"` 没有失败；S、K 未评估 | 另有 v 的 3 条 → 用例失败 |
+
+- 预期都写成完整的检查行集合：各项检查的状态与全部失败，按工具的归一化输出比较。
+- 健康用例同时核对 B5 之后 S、K 的进入与成立（阶段的准入）。负例核对 S、K 都未评估。
+- N3 ~ N5 的夹具保持类型检查一致（目标的文件存在且可以检查），使 step 5 成为唯一的失败位置。
+- **修复之前的运行**：R-A 只用既有的 API（`collect.Collect` 与 LC-5 的夹具），可以在旧实现上编译与运行，先在回归先行的代码点上取得结果，用来核对上面的预测。
+
+**R-B：条件检查的单元用例**（`internal/cond`）：
+- 直接构造 `Input`，覆盖第 14.2 节的每一项与每个分支：
+  - 第 2 条第 1 ~ 6 项各自单独不成立；
+  - 第 4 项的“不止一次”；
+  - `GOROOT` 为空；
+  - 没有 `Resolution`；
+  - 第 1、3 条的原有边界。
+- R-B 使用新增的字段，**不能在旧实现上编译**，所以不作为旧缺陷的动态复现。它在修复之后运行。
+
+### 14.4 验证安排
+
+- **工具链**：本机固定的 go1.27.3（`toolchain@v0.0.1-go1.27.3.windows-amd64`，`go.exe` 的 SHA-256 `83b7ba66215e696414fa49462d0db2da4f4cf15c7bebd42f0b189fa04866999d`，与第二阶段的记录相同）。环境：`GOTOOLCHAIN=local GOPROXY=off GOWORK=off GOFLAGS=`。
+- **回归先行的代码点**：只加 R-A，生产代码与 `afaa7ca` 相同。
+  - 运行 `go test -count=1 -v -run 'TestR159' ./internal/controls/`，记录每个用例的结果，与第 14.3 节的预测逐项比较。
+  - 预测不符时如实记录，不改预期去迎合结果。
+- **修复的代码点**，依次运行：
+  1. R-A 与 R-B 的定向测试；
+  2. 工具模块的全量测试 `go test -count=1 -v ./...`（Windows 原生）；
+  3. 静态检查：三个 GOOS × 三种标签集合（无标签、`c9evidence_run`、`c9evidence_realcall`）的 `go vet`、`gofmt -l`、`go mod verify`，以及正式入口只编译不运行；
+  4. 交叉编译的 linux/amd64 测试二进制在 WSL 中运行。它只含伪工具、接缝与构造的快照，与第二阶段本机验证 6 的做法相同。
+- **证据**：命令、代码点（HEAD、树、工具模块子树）、退出状态与完整日志，保存在 `docs/evidence/wp2.5-c9-b159/` 下，每次运行一个目录，带 `SHA256SUMS`。
+- **常规 CI**：修复 PR 的常规 CI 不运行工具模块，与上面的本机证据分开报告。
+- **不运行**：正式入口、采集器的真实 Go 调用、夹具上的真实调用、`c9-tool-test.yml` 与 `c9-evidence.yml`。
+- **静态夹具**：R-A、R-B 的夹具都是构造的，不从正式运行的原始材料中提取。原始材料不改写。离线的验证不是新的正式取证，也不追认 run 46941725474 有效。
+
+### 14.5 停止与报告
+
+以下情况都停下报告，不自行扩大范围：
+- 修复需要改动第 14.1 节之外的代码；
+- 需要改变 §12.10 的规则、候选清单、预算或 workflow；
+- 需要新增真实调用。
+
+验证失败时保留日志。属于本节方案之内的问题，在本 PR 内修正，并在结果中记录偏离；之外的问题停下报告。

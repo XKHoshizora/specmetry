@@ -13970,3 +13970,46 @@ Review 158 §6 列出的四份本机输出（`outputs/` 下）：
 - **上层索引**：新增 [`docs/evidence/wp2.5-c9-run-1/README.md`](evidence/wp2.5-c9-run-1/README.md)。它只做两件事：链接运行目录、§212 ~ §214 与 Review 159，并列注明上面的四项状态。它在运行目录之外，所以运行目录中 `SHA256SUMS` 的覆盖范围不变。
 - **状态入口**：AGENTS.md、[实施计划](implementation-plan.md)与[限定取证计划](wp2.5-c9-limited-evidence-plan.md)的状态说明，各追加一句指向本节，不改写已有的句子。
 - **合并之后的回执**：PR #60 合并之后不再加提交。合并与 master push CI 的回执写进 PR #60 的描述，并在修复 PR 的实施登记中补登记，与 §212 对 PR #59 的做法相同。
+
+## 215．PR #60 的合并与合并之后的核验；B-159-1 定向修复的授权生效与实施登记（写代码之前提交）
+
+本节在修复分支 `fix/c9-b159-step5` 上追加。PR #60 合并之后不再加提交，所以它的合并与 master CI 回执，在这里补登记（与 §212 对 PR #59 的做法相同）。PR #60 的描述中有同样的回执。
+
+**PR #60 的合并与核验**：
+
+| 项 | 内容 |
+|---|---|
+| 最终 HEAD 的常规 CI | run 47103356619（`pull_request`，head `391a2a9`），attempt 1，8/8 success，没有重跑。<br>八个作业都检出合并快照 `948bb707c0885c649eed6de420285ac9022b3c3d`：父提交依次为 `64a2951`、`391a2a9`，树 `b546a35` 与 HEAD 相同。<br>七个 Go 作业都是 go1.27.4。三个测试作业各 27 个包 ok，没有 FAIL 行。SKIP 为 Ubuntu 15、macOS 7、Windows 10 条，集合与 run 47008353168 相同。<br>Ubuntu 的 root `CrossUser` 8 项 PASS；三个构建成功 |
+| 合并之前 | 远程的 head `391a2a9`、base `64a2951` 与本地一致，工作区干净。Auto-fix 与 Auto-merge 关闭。PR 的标题与当前摘要已更新，原描述保留为历史 |
+| 合并 | 2026-12-03T12:35:36Z，`gh pr merge 60 --merge --match-head-commit 391a2a99d379d02eef2b0dfb473dd62ad66ec1db`。<br>合并提交 `afaa7ca0fe893f6dda0388b6f34a3a381d0fcdcb`：第一父 `64a2951d161ac916f32860e7e3296468dc6456b0`（固定的 base），第二父 `391a2a99d379d02eef2b0dfb473dd62ad66ec1db`（最终 HEAD）。树 `b546a35e728b3a962a58274c91a78b65d0dae75c` 与最终 HEAD 相同，两者没有差异。<br>没有 squash、rebase、admin 或 auto-merge；分支保留，本地 `master` 没有重置 |
+| 合并提交中的身份 | 工具模块子树 `755ffc0c2465959fa5528d07b5c079154e8e4feb`；`c9-evidence.yml` `a05145b`、`c9-tool-test.yml` `4387acd`、`ci.yml` `8ca6093`；`go.mod`、`go.sum` 与 base 相同；Review 159 的 blob `6d2256a`（SHA-256 `d92780ad…6777`）。<br>从合并提交导出的运行目录有 13 个文件，`SHA256SUMS` 的 12 项都相符，与 `b110aa0` 的相同。`evidence/c9-run-1` 仍在 `64a2951` |
+| master push CI | run 47107155418（`push`，`afaa7ca`），attempt 1，8/8 success，没有重跑。<br>八个作业都在 `afaa7ca0fe893f6dda0388b6f34a3a381d0fcdcb` 上检出 `master`，`git log -1 --format=%H` 打印的都是这个 SHA。<br>七个 Go 作业都是 go1.27.4。三个测试作业各 27 个包 ok，没有 FAIL 行。SKIP 集合为 15、7、10 条，与 run 47103356619 相同。<br>Ubuntu 的 root `CrossUser` 8 项 PASS；三个构建成功 |
+
+**授权生效**：PR #60 的合并核验与 master CI 全部成功，§214 第 4 条的定向修复授权按其条件自动生效。修复分支 `fix/c9-b159-step5` 从核验之后的远程 `master`（`afaa7ca`，树 `b546a35`）开始。
+
+**实施登记**：详见[工具实现记录](wp2.5-c9-evidence-tool.md) §14，在写代码之前提交。要点：
+- **最小方案**：
+  - B5 把三类数据交给条件检查：导入方自己在本配置中的 `Imports` 与 `ImportMap`、本配置的包表、第 1 种调用的 `GOROOT`。
+  - step 5 只对导入方 `ImportMap` 中有键的边做 vendor 解析的核对，共六项：
+    1. 导入方是标准库的包；
+    2. 映射值等于 `vendor/` 加原拼写；
+    3. 映射值在 `Imports` 中；
+    4. 目标在包表中恰好出现一次；
+    5. 目标是标准库的包，没有 Module；
+    6. 目标的目录等于 `GOROOT/src/<映射值>`。
+  - 每一项不成立都各记一条 J-3。
+  - 其余的边按原规则判定，原有的失败信息不变。
+  - 不借用其他包或配置的映射，不凭 `vendor/` 前缀放行，不加白名单，不删除 J-3。
+- **独立的预期**：
+  - 经实际 B5 的回归 R-A，有 H1、H2、N1 ~ N6 八个用例，修复之前的结果逐项预测；R-A 先写，在旧实现上运行。
+  - 条件检查的单元用例 R-B 使用新增的字段，不能在旧实现上编译，不作为动态复现。
+- **验证安排**：
+  - 本机固定的 go1.27.3：定向测试、工具模块的全量测试、三个 GOOS × 三种标签的 `go vet`、`gofmt`、`go mod verify`、正式入口只编译，以及 WSL 中的 linux/amd64 测试。
+  - 证据保存在 `docs/evidence/wp2.5-c9-b159/`。
+  - 常规 CI 另行报告。
+- **不运行**：正式入口、采集器或夹具的真实调用、专用与正式取证的 workflow。
+
+**边界**：
+- 修复 PR 保持不合并，Auto-fix 与 Auto-merge 关闭。B-159-1 在实现之后记为“已修复，待独立复审”，不自行关闭。
+- 下一次正式运行需要新的受审 C/T 与单独的授权。不建立新的 `evidence/` 分支，不重跑 run 46941725474，不延伸它的 E-10 (ii) 接受范围。
+- 不批准精确例外，不宣布 G 项满足，不开始第三批的生产实施或 WP2.5／M2 的验收。§182 的用户名路径继续单独待决。
