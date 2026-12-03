@@ -1,0 +1,39 @@
+# command: go vet ./... with tags '', c9evidence_run, c9evidence_realcall (GOOS linux, darwin, windows); gofmt -l; go mod verify; go test -tags c9evidence_run -c ./run/ (compile only)
+# env: GOTOOLCHAIN=local GOPROXY=off GOWORK=off GOFLAGS=
+# toolchain: go.exe of toolchain@v0.0.1-go1.27.3.windows-amd64 (module cache)
+# toolchain sha256: 83b7ba66215e696414fa49462d0db2da4f4cf15c7bebd42f0b189fa04866999d
+# go version: go version go1.27.3 windows/amd64
+# HEAD: a36ff747b6062b03ad51528b7d5a76614edc44f9
+# tree: 82529d5fc52b74d96b545ce89e01b8c0a7b829a3
+# tool module subtree: e1fd351960295f41509dd7bae5de9a5a2e4d38bc
+# worktree before: 0 changed paths
+# started: 2026-12-03T13:47:48Z
+## GOOS=linux tags=: go vet -tags '' ./...
+## exit 0
+## GOOS=linux tags=c9evidence_run: go vet -tags 'c9evidence_run' ./...
+## exit 0
+## GOOS=linux tags=c9evidence_realcall: go vet -tags 'c9evidence_realcall' ./...
+## exit 0
+## GOOS=darwin tags=: go vet -tags '' ./...
+## exit 0
+## GOOS=darwin tags=c9evidence_run: go vet -tags 'c9evidence_run' ./...
+## exit 0
+## GOOS=darwin tags=c9evidence_realcall: go vet -tags 'c9evidence_realcall' ./...
+## exit 0
+## GOOS=windows tags=: go vet -tags '' ./...
+## exit 0
+## GOOS=windows tags=c9evidence_run: go vet -tags 'c9evidence_run' ./...
+## exit 0
+## GOOS=windows tags=c9evidence_realcall: go vet -tags 'c9evidence_realcall' ./...
+## exit 0
+## gofmt -l . (empty output expected)
+
+## exit 0, 0 files listed
+## go mod verify
+all modules verified
+## exit 0
+## go test -tags c9evidence_run -c ./run/ (compile the formal entry, not run)
+## exit 0
+## exit 0
+# worktree after: 0 changed paths
+# finished: 2026-12-03T13:48:05Z

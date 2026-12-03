@@ -1,0 +1,77 @@
+# command: go test -count=1 -v -run TestR159 ./internal/controls/ (Windows native; regression-first code point, production code as afaa7ca)
+# env: GOTOOLCHAIN=local GOPROXY=off GOWORK=off GOFLAGS=
+# toolchain: go.exe of toolchain@v0.0.1-go1.27.3.windows-amd64 (module cache)
+# toolchain sha256: 83b7ba66215e696414fa49462d0db2da4f4cf15c7bebd42f0b189fa04866999d
+# go version: go version go1.27.3 windows/amd64
+# HEAD: 0da01fec796a9cc2ba77f2b4cf4257f8681ced1d
+# tree: 958cfbd805ba14404326aa9a9fa6e922e8e941f1
+# tool module subtree: 45ddbc2be31012e8ec0c777a70cebf12ada89170
+# worktree before: 0 changed paths
+# started: 2026-12-03T13:42:38Z
+=== RUN   TestR159H1H2Healthy
+    regress159_test.go:248: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a.go production-cgo0: golang.org/x/c9fix/v
+    regress159_test.go:248: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a.go production-cgo1: golang.org/x/c9fix/v
+    regress159_test.go:248: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/v
+    regress159_test.go:248: unexpected: K unevaluated
+    regress159_test.go:248: unexpected: S unevaluated
+    regress159_test.go:248: missing:    B5 hold
+    regress159_test.go:248: missing:    K hold
+    regress159_test.go:248: missing:    S hold
+    regress159_test.go:275: a failure on c_cgo.go: J-3 c9fix/s [import outside standard library and x/sys/real] at step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/v
+--- FAIL: TestR159H1H2Healthy (0.14s)
+=== RUN   TestR159N1AnotherPackage
+    regress159_test.go:295: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a.go production-cgo0: golang.org/x/c9fix/v
+    regress159_test.go:295: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a.go production-cgo1: golang.org/x/c9fix/v
+    regress159_test.go:295: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/v
+--- FAIL: TestR159N1AnotherPackage (0.05s)
+=== RUN   TestR159N2AnotherConfiguration
+    regress159_test.go:315: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a_amd64.go production-cgo0: golang.org/x/c9fix/v
+    regress159_test.go:315: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a_amd64.go production-cgo1: golang.org/x/c9fix/v
+    regress159_test.go:315: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/v
+    regress159_test.go:315: unexpected: K unevaluated
+    regress159_test.go:315: unexpected: S unevaluated
+    regress159_test.go:315: missing:    B5 hold
+    regress159_test.go:315: missing:    K hold
+    regress159_test.go:315: missing:    S hold
+--- FAIL: TestR159N2AnotherConfiguration (0.07s)
+=== RUN   TestR159N3ThirdPartyTarget
+    regress159_test.go:344: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a.go production-cgo0: golang.org/x/c9fix/v
+    regress159_test.go:344: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a.go production-cgo1: golang.org/x/c9fix/v
+    regress159_test.go:344: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/v
+    regress159_test.go:344: missing:    B5 fail J-3 c9fix/s mapped import is not the standard library vendor path real @ step 5 c9fix/s a.go production-cgo0: golang.org/x/c9fix/v -> example.com/q
+    regress159_test.go:344: missing:    B5 fail J-3 c9fix/s mapped import is not the standard library vendor path real @ step 5 c9fix/s a.go production-cgo1: golang.org/x/c9fix/v -> example.com/q
+    regress159_test.go:344: missing:    B5 fail J-3 c9fix/s mapped import is not the standard library vendor path real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/v -> example.com/q
+    regress159_test.go:344: missing:    B5 fail J-3 c9fix/s mapped import target directory differs real @ step 5 c9fix/s a.go production-cgo0: golang.org/x/c9fix/v -> example.com/q; Dir <fx>\modcache\example.com\q@v1.0.0, want <fx>\goroot\src\example.com\q
+    regress159_test.go:344: missing:    B5 fail J-3 c9fix/s mapped import target directory differs real @ step 5 c9fix/s a.go production-cgo1: golang.org/x/c9fix/v -> example.com/q; Dir <fx>\modcache\example.com\q@v1.0.0, want <fx>\goroot\src\example.com\q
+    regress159_test.go:344: missing:    B5 fail J-3 c9fix/s mapped import target directory differs real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/v -> example.com/q; Dir <fx>\modcache\example.com\q@v1.0.0, want <fx>\goroot\src\example.com\q
+    regress159_test.go:344: missing:    B5 fail J-3 c9fix/s mapped import target is not a standard library package real @ step 5 c9fix/s a.go production-cgo0: golang.org/x/c9fix/v -> example.com/q
+    regress159_test.go:344: missing:    B5 fail J-3 c9fix/s mapped import target is not a standard library package real @ step 5 c9fix/s a.go production-cgo1: golang.org/x/c9fix/v -> example.com/q
+    regress159_test.go:344: missing:    B5 fail J-3 c9fix/s mapped import target is not a standard library package real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/v -> example.com/q
+--- FAIL: TestR159N3ThirdPartyTarget (0.04s)
+=== RUN   TestR159N4MissingTarget
+    regress159_test.go:360: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a.go production-cgo0: golang.org/x/c9fix/v
+    regress159_test.go:360: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a.go production-cgo1: golang.org/x/c9fix/v
+    regress159_test.go:360: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/v
+    regress159_test.go:360: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/w
+    regress159_test.go:360: missing:    B5 fail J-3 c9fix/s mapped import not in the importer's Imports real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/w -> vendor/golang.org/x/c9fix/w
+    regress159_test.go:360: missing:    B5 fail J-3 c9fix/s mapped import target not listed real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/w -> vendor/golang.org/x/c9fix/w
+--- FAIL: TestR159N4MissingTarget (0.05s)
+=== RUN   TestR159N5TargetIdentity
+    regress159_test.go:382: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a.go production-cgo0: golang.org/x/c9fix/v
+    regress159_test.go:382: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a.go production-cgo1: golang.org/x/c9fix/v
+    regress159_test.go:382: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/v
+    regress159_test.go:382: missing:    B5 fail J-3 c9fix/s mapped import target directory differs real @ step 5 c9fix/s a.go production-cgo0: golang.org/x/c9fix/v -> vendor/golang.org/x/c9fix/v; Dir <fx>\elsewhere\golang.org\x\c9fix\v, want <fx>\goroot\src\vendor\golang.org\x\c9fix\v
+    regress159_test.go:382: missing:    B5 fail J-3 c9fix/s mapped import target directory differs real @ step 5 c9fix/s a.go production-cgo1: golang.org/x/c9fix/v -> vendor/golang.org/x/c9fix/v; Dir <fx>\elsewhere\golang.org\x\c9fix\v, want <fx>\goroot\src\vendor\golang.org\x\c9fix\v
+    regress159_test.go:382: missing:    B5 fail J-3 c9fix/s mapped import target directory differs real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/v -> vendor/golang.org/x/c9fix/v; Dir <fx>\elsewhere\golang.org\x\c9fix\v, want <fx>\goroot\src\vendor\golang.org\x\c9fix\v
+--- FAIL: TestR159N5TargetIdentity (0.05s)
+=== RUN   TestR159N6RealThirdParty
+    regress159_test.go:395: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a.go production-cgo0: golang.org/x/c9fix/v
+    regress159_test.go:395: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s a.go production-cgo1: golang.org/x/c9fix/v
+    regress159_test.go:395: unexpected: B5 fail J-3 c9fix/s import outside standard library and x/sys real @ step 5 c9fix/s c_cgo.go production-cgo1: golang.org/x/c9fix/v
+--- FAIL: TestR159N6RealThirdParty (0.04s)
+FAIL
+FAIL	github.com/XKHoshizora/specmetry/prototype/c9evidence/internal/controls	0.502s
+FAIL
+## exit 1
+# worktree after: 0 changed paths
+# finished: 2026-12-03T13:42:40Z
