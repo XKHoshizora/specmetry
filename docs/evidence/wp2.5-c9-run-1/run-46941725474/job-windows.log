@@ -1,0 +1,596 @@
+﻿2026-12-02T18:34:08.7993438Z Current runner version: '2.338.2'
+2026-12-02T18:34:08.8024028Z ##[group]Runner Image Provisioner
+2026-12-02T18:34:08.8025247Z Hosted Compute Agent
+2026-12-02T18:34:08.8025905Z Version: 20261111.635
+2026-12-02T18:34:08.8026833Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T18:34:08.8027664Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T18:34:08.8028449Z Worker ID: {8447f8b7-cbca-4f18-8742-b50cd61890f6}
+2026-12-02T18:34:08.8029166Z Region: eastus
+2026-12-02T18:34:08.8029678Z Cloud: Azure
+2026-12-02T18:34:08.8030209Z ##[endgroup]
+2026-12-02T18:34:08.8031697Z ##[group]Operating System
+2026-12-02T18:34:08.8032462Z Microsoft Windows Server 2025
+2026-12-02T18:34:08.8033100Z 10.0.26100
+2026-12-02T18:34:08.8033606Z Datacenter
+2026-12-02T18:34:08.8034160Z ##[endgroup]
+2026-12-02T18:34:08.8034737Z ##[group]Runner Image
+2026-12-02T18:34:08.8035477Z Image: windows-2025-vs2026
+2026-12-02T18:34:08.8036244Z Version: 20261123.321.1
+2026-12-02T18:34:08.8038259Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-12-02T18:34:08.8040080Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-12-02T18:34:08.8041102Z ##[endgroup]
+2026-12-02T18:34:08.8042352Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T18:34:08.8044220Z Contents: read
+2026-12-02T18:34:08.8045126Z Metadata: read
+2026-12-02T18:34:08.8045667Z ##[endgroup]
+2026-12-02T18:34:08.8048121Z Secret source: Actions
+2026-12-02T18:34:08.8049219Z Cache mode: write
+2026-12-02T18:34:08.8050300Z Prepare workflow directory
+2026-12-02T18:34:08.8479823Z Prepare all required actions
+2026-12-02T18:34:08.8552580Z Getting action download info
+2026-12-02T18:34:09.1934003Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-02T18:34:09.3290108Z Download action repository 'actions/setup-go@v7.0.0' (SHA:b7ad1dad31e06c5925ef5d2fc7ad053ef454303e)
+2026-12-02T18:34:09.5956404Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-02T18:34:09.8742611Z Complete job name: C-9 evidence (windows-latest)
+2026-12-02T18:34:10.0327524Z ##[group]Run actions/checkout@v7.0.1
+2026-12-02T18:34:10.0329254Z with:
+2026-12-02T18:34:10.0330048Z   repository: XKHoshizora/specmetry
+2026-12-02T18:34:10.0338712Z   token: ***
+2026-12-02T18:34:10.0339479Z   ssh-strict: true
+2026-12-02T18:34:10.0340270Z   ssh-user: git
+2026-12-02T18:34:10.0341064Z   persist-credentials: true
+2026-12-02T18:34:10.0341948Z   clean: true
+2026-12-02T18:34:10.0343174Z   sparse-checkout-cone-mode: true
+2026-12-02T18:34:10.0344160Z   fetch-depth: 1
+2026-12-02T18:34:10.0344949Z   fetch-tags: false
+2026-12-02T18:34:10.0345773Z   show-progress: true
+2026-12-02T18:34:10.0346576Z   lfs: false
+2026-12-02T18:34:10.0347318Z   submodules: false
+2026-12-02T18:34:10.0348134Z   set-safe-directory: true
+2026-12-02T18:34:10.0349051Z   allow-unsafe-pr-checkout: false
+2026-12-02T18:34:10.0350274Z env:
+2026-12-02T18:34:10.0351006Z   GOTOOLCHAIN: local
+2026-12-02T18:34:10.0351807Z   GOFLAGS: 
+2026-12-02T18:34:10.0352514Z ##[endgroup]
+2026-12-02T18:34:10.1940909Z Syncing repository: XKHoshizora/specmetry
+2026-12-02T18:34:10.1943441Z ##[group]Getting Git version info
+2026-12-02T18:34:10.1944558Z Working directory is 'D:\a\specmetry\specmetry'
+2026-12-02T18:34:10.2866468Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-02T18:34:10.5825633Z git version 2.56.1.windows.1
+2026-12-02T18:34:10.5872725Z ##[endgroup]
+2026-12-02T18:34:10.5889251Z Temporarily overriding HOME='D:\a\_temp\43d62d93-4b65-4382-80d3-78f8b2c5aa56' before making global git config changes
+2026-12-02T18:34:10.5891766Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T18:34:10.5899152Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\specmetry\specmetry
+2026-12-02T18:34:10.6574617Z Deleting the contents of 'D:\a\specmetry\specmetry'
+2026-12-02T18:34:10.6582169Z ##[group]Determining repository object format
+2026-12-02T18:34:10.6584978Z ##[endgroup]
+2026-12-02T18:34:10.6586987Z ##[group]Initializing the repository
+2026-12-02T18:34:10.6593086Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\specmetry\specmetry
+2026-12-02T18:34:10.7414337Z Initialized empty Git repository in D:/a/specmetry/specmetry/.git/
+2026-12-02T18:34:10.7465115Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/XKHoshizora/specmetry
+2026-12-02T18:34:10.8174687Z ##[endgroup]
+2026-12-02T18:34:10.8177048Z ##[group]Disabling automatic garbage collection
+2026-12-02T18:34:10.8185923Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-02T18:34:10.8669447Z ##[endgroup]
+2026-12-02T18:34:10.8671828Z ##[group]Setting up auth
+2026-12-02T18:34:10.8673552Z Removing SSH command configuration
+2026-12-02T18:34:10.8685428Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T18:34:10.9086803Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-02T18:34:12.3724848Z Removing HTTP extra header
+2026-12-02T18:34:12.3737361Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T18:34:12.4133296Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-02T18:34:12.9788219Z Removing includeIf entries pointing to credentials config files
+2026-12-02T18:34:12.9803070Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T18:34:13.0195019Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-02T18:34:13.5992275Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-bd26919d-848b-4e47-bfb0-d0f8e89515c1.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-02T18:34:13.6405047Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/specmetry/specmetry/.git.path D:\a\_temp\git-credentials-bd26919d-848b-4e47-bfb0-d0f8e89515c1.config
+2026-12-02T18:34:13.6801939Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/specmetry/specmetry/.git/worktrees/*.path D:\a\_temp\git-credentials-bd26919d-848b-4e47-bfb0-d0f8e89515c1.config
+2026-12-02T18:34:13.7248980Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-bd26919d-848b-4e47-bfb0-d0f8e89515c1.config
+2026-12-02T18:34:13.7649776Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-bd26919d-848b-4e47-bfb0-d0f8e89515c1.config
+2026-12-02T18:34:13.8057594Z ##[endgroup]
+2026-12-02T18:34:13.8058740Z ##[group]Fetching the repository
+2026-12-02T18:34:13.8072454Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +64a2951d161ac916f32860e7e3296468dc6456b0:refs/remotes/origin/evidence/c9-run-1
+2026-12-02T18:34:15.7952005Z From https://github.com/XKHoshizora/specmetry
+2026-12-02T18:34:15.7953215Z  * [new ref]         64a2951d161ac916f32860e7e3296468dc6456b0 -> origin/evidence/c9-run-1
+2026-12-02T18:34:15.8003596Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/evidence/c9-run-1
+2026-12-02T18:34:15.8461269Z   origin/evidence/c9-run-1
+2026-12-02T18:34:15.8510480Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/remotes/origin/evidence/c9-run-1
+2026-12-02T18:34:15.8908586Z 64a2951d161ac916f32860e7e3296468dc6456b0
+2026-12-02T18:34:15.8944752Z ##[endgroup]
+2026-12-02T18:34:15.8945909Z ##[group]Determining the checkout info
+2026-12-02T18:34:15.8946653Z ##[endgroup]
+2026-12-02T18:34:15.8954212Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-02T18:34:15.9471359Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-02T18:34:15.9860459Z ##[group]Checking out the ref
+2026-12-02T18:34:15.9870121Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B evidence/c9-run-1 refs/remotes/origin/evidence/c9-run-1
+2026-12-02T18:34:16.3650130Z Switched to a new branch 'evidence/c9-run-1'
+2026-12-02T18:34:16.3712595Z branch 'evidence/c9-run-1' set up to track 'origin/evidence/c9-run-1'.
+2026-12-02T18:34:16.3774388Z ##[endgroup]
+2026-12-02T18:34:16.4289637Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-02T18:34:16.4649311Z 64a2951d161ac916f32860e7e3296468dc6456b0
+2026-12-02T18:34:16.5131110Z ##[group]Run actions/setup-go@v7.0.0
+2026-12-02T18:34:16.5131470Z with:
+2026-12-02T18:34:16.5131668Z   go-version: 1.27.3
+2026-12-02T18:34:16.5131888Z   cache: false
+2026-12-02T18:34:16.5132106Z   check-latest: false
+2026-12-02T18:34:16.5135555Z   token: ***
+2026-12-02T18:34:16.5135770Z env:
+2026-12-02T18:34:16.5135958Z   GOTOOLCHAIN: local
+2026-12-02T18:34:16.5136182Z   GOFLAGS: 
+2026-12-02T18:34:16.5136378Z ##[endgroup]
+2026-12-02T18:34:16.6764624Z Setup go version spec 1.27.3
+2026-12-02T18:34:16.6776408Z Attempting to download 1.27.3...
+2026-12-02T18:34:17.2639306Z matching 1.27.3...
+2026-12-02T18:34:17.2647225Z Acquiring 1.27.3 from https://github.com/actions/go-versions/releases/download/1.27.3-39437817176/go-1.27.3-win32-x64.zip
+2026-12-02T18:34:17.9574652Z Extracting Go...
+2026-12-02T18:34:18.0580871Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command "$ErrorActionPreference = 'Stop' ; try { Add-Type -AssemblyName System.IO.Compression.ZipFile } catch { } ; try { [System.IO.Compression.ZipFile]::ExtractToDirectory('D:\a\_temp\go-1.27.3-win32-x64.zip', 'D:\a\_temp\552348fd-cbfc-4431-a56d-be9f3dc937c5', $true) } catch { if (($_.Exception.GetType().FullName -eq 'System.Management.Automation.MethodException') -or ($_.Exception.GetType().FullName -eq 'System.Management.Automation.RuntimeException') ){ Expand-Archive -LiteralPath 'D:\a\_temp\go-1.27.3-win32-x64.zip' -DestinationPath 'D:\a\_temp\552348fd-cbfc-4431-a56d-be9f3dc937c5' -Force } else { throw $_ } } ;"
+2026-12-02T18:34:23.0230096Z Successfully extracted go to D:\a\_temp\552348fd-cbfc-4431-a56d-be9f3dc937c5
+2026-12-02T18:34:23.0230723Z Adding to the cache ...
+2026-12-02T18:34:34.9980738Z Created link C:\hostedtoolcache\windows\go\1.27.3\x64 => D:\hostedtoolcache\windows\go\1.27.3\x64
+2026-12-02T18:34:34.9984941Z Created link C:\hostedtoolcache\windows\go\1.27.3\x64.complete => D:\hostedtoolcache\windows\go\1.27.3\x64.complete
+2026-12-02T18:34:34.9986098Z Successfully cached go to C:\hostedtoolcache\windows\go\1.27.3\x64
+2026-12-02T18:34:34.9991770Z Added go to the path
+2026-12-02T18:34:34.9994486Z Successfully set up Go version 1.27.3
+2026-12-02T18:34:35.2655381Z go version go1.27.3 windows/amd64
+2026-12-02T18:34:35.2655657Z 
+2026-12-02T18:34:35.2655999Z ##[group]go env
+2026-12-02T18:34:38.1578244Z set AR=ar
+2026-12-02T18:34:38.1578576Z set CC=gcc
+2026-12-02T18:34:38.1578860Z set CGO_CFLAGS=-O2 -g
+2026-12-02T18:34:38.1579206Z set CGO_CPPFLAGS=
+2026-12-02T18:34:38.1579580Z set CGO_CXXFLAGS=-O2 -g
+2026-12-02T18:34:38.1579891Z set CGO_ENABLED=1
+2026-12-02T18:34:38.1580185Z set CGO_FFLAGS=-O2 -g
+2026-12-02T18:34:38.1580496Z set CGO_LDFLAGS=-O2 -g
+2026-12-02T18:34:38.1580800Z set CXX=g++
+2026-12-02T18:34:38.1581065Z set GCCGO=gccgo
+2026-12-02T18:34:38.1581348Z set GO111MODULE=
+2026-12-02T18:34:38.1581662Z set GOAMD64=v1
+2026-12-02T18:34:38.1582291Z set GOARCH=amd64
+2026-12-02T18:34:38.1582642Z set GOAUTH=netrc
+2026-12-02T18:34:38.1583008Z set GOBIN=C:\Users\runneradmin\go\bin
+2026-12-02T18:34:38.1583578Z set GOCACHE=C:\Users\runneradmin\AppData\Local\go-build
+2026-12-02T18:34:38.1584085Z set GOCACHEPROG=
+2026-12-02T18:34:38.1584407Z set GODEBUG=
+2026-12-02T18:34:38.1584807Z set GOENV=C:\Users\runneradmin\AppData\Roaming\go\env
+2026-12-02T18:34:38.1585272Z set GOEXE=.exe
+2026-12-02T18:34:38.1585566Z set GOEXPERIMENT=
+2026-12-02T18:34:38.1585877Z set GOFIPS140=off
+2026-12-02T18:34:38.1586173Z set GOFLAGS=
+2026-12-02T18:34:38.1587445Z set GOGCCFLAGS=-m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=C:\Users\RUNNER~1\AppData\Local\Temp\go-build4095611185=/tmp/go-build -gno-record-gcc-switches
+2026-12-02T18:34:38.1588672Z set GOHOSTARCH=amd64
+2026-12-02T18:34:38.1589004Z set GOHOSTOS=windows
+2026-12-02T18:34:38.1589285Z set GOINSECURE=
+2026-12-02T18:34:38.1589580Z set GOMOD=D:\a\specmetry\specmetry\go.mod
+2026-12-02T18:34:38.1590016Z set GOMODCACHE=C:\Users\runneradmin\go\pkg\mod
+2026-12-02T18:34:38.1592596Z set GONOPROXY=
+2026-12-02T18:34:38.1593004Z set GONOSUMDB=
+2026-12-02T18:34:38.1593318Z set GOOS=windows
+2026-12-02T18:34:38.1593621Z set GOPACKAGESDRIVER=
+2026-12-02T18:34:38.1594008Z set GOPATH=C:\Users\runneradmin\go
+2026-12-02T18:34:38.1594435Z set GOPRIVATE=
+2026-12-02T18:34:38.1594818Z set GOPROXY=https://proxy.golang.org,direct
+2026-12-02T18:34:38.1595359Z set GOROOT=C:\hostedtoolcache\windows\go\1.27.3\x64
+2026-12-02T18:34:38.1595883Z set GOSUMDB=sum.golang.org
+2026-12-02T18:34:38.1596254Z set GOTELEMETRY=local
+2026-12-02T18:34:38.1596772Z set GOTELEMETRYDIR=C:\Users\runneradmin\AppData\Roaming\go\telemetry
+2026-12-02T18:34:38.1597323Z set GOTMPDIR=
+2026-12-02T18:34:38.1597954Z set GOTOOLCHAIN=local
+2026-12-02T18:34:38.1598530Z set GOTOOLDIR=C:\hostedtoolcache\windows\go\1.27.3\x64\pkg\tool\windows_amd64
+2026-12-02T18:34:38.1599142Z set GOVCS=
+2026-12-02T18:34:38.1599420Z set GOVERSION=go1.27.3
+2026-12-02T18:34:38.1599742Z set GOWORK=
+2026-12-02T18:34:38.1600041Z set PKG_CONFIG=pkg-config
+2026-12-02T18:34:38.1600280Z 
+2026-12-02T18:34:38.1600745Z ##[endgroup]
+2026-12-02T18:34:38.1906792Z ##[group]Run set -euo pipefail
+2026-12-02T18:34:38.1907216Z [36;1mset -euo pipefail[0m
+2026-12-02T18:34:38.1907467Z [36;1mfail() { echo "$1" >&2; exit 1; }[0m
+2026-12-02T18:34:38.1907814Z [36;1mhead=$(git rev-parse HEAD) || fail "cannot read HEAD"[0m
+2026-12-02T18:34:38.1908160Z [36;1m[ -n "$head" ] || fail "HEAD is empty"[0m
+2026-12-02T18:34:38.1908547Z [36;1m[ "$head" = "$GITHUB_SHA" ] || fail "HEAD $head is not GITHUB_SHA $GITHUB_SHA"[0m
+2026-12-02T18:34:38.1909353Z [36;1mstatus=$(git status --porcelain) || fail "cannot read the worktree status"[0m
+2026-12-02T18:34:38.1909806Z [36;1m[ -z "$status" ] || fail "the worktree is not clean"[0m
+2026-12-02T18:34:38.1910325Z [36;1mtree=$(git rev-parse 'HEAD^{tree}') || fail "cannot read the tree"[0m
+2026-12-02T18:34:38.1910901Z [36;1m[ -n "$tree" ] || fail "the tree is empty"[0m
+2026-12-02T18:34:38.1911443Z [36;1msubtree=$(git rev-parse HEAD:prototype/c9evidence) || fail "cannot read the tool module subtree"[0m
+2026-12-02T18:34:38.1911986Z [36;1m[ -n "$subtree" ] || fail "the tool module subtree is empty"[0m
+2026-12-02T18:34:38.1912536Z [36;1mwfblob=$(git rev-parse HEAD:.github/workflows/c9-evidence.yml) || fail "cannot read the workflow blob"[0m
+2026-12-02T18:34:38.1913070Z [36;1m[ -n "$wfblob" ] || fail "the workflow blob is empty"[0m
+2026-12-02T18:34:38.1913429Z [36;1mgobin=$(command -v go) || fail "go is not on PATH"[0m
+2026-12-02T18:34:38.1913759Z [36;1m[ -n "$gobin" ] || fail "go is not on PATH"[0m
+2026-12-02T18:34:38.1914037Z [36;1mecho "HEAD $head"[0m
+2026-12-02T18:34:38.1914261Z [36;1mecho "tree $tree"[0m
+2026-12-02T18:34:38.1914499Z [36;1mecho "tool module subtree $subtree"[0m
+2026-12-02T18:34:38.1914776Z [36;1mecho "workflow blob $wfblob"[0m
+2026-12-02T18:34:38.1915033Z [36;1mecho "GITHUB_REF $GITHUB_REF"[0m
+2026-12-02T18:34:38.1915547Z [36;1mecho "GITHUB_WORKFLOW_REF $GITHUB_WORKFLOW_REF"[0m
+2026-12-02T18:34:38.1915896Z [36;1mecho "GITHUB_WORKFLOW_SHA $GITHUB_WORKFLOW_SHA"[0m
+2026-12-02T18:34:38.1916179Z [36;1mgo version[0m
+2026-12-02T18:34:38.1916381Z [36;1mecho "go on PATH $gobin"[0m
+2026-12-02T18:34:38.1916802Z [36;1mif command -v sha256sum >/dev/null; then sha256sum "$gobin"; else shasum -a 256 "$gobin"; fi[0m
+2026-12-02T18:34:38.1945124Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-02T18:34:38.1945672Z env:
+2026-12-02T18:34:38.1945911Z   GOTOOLCHAIN: local
+2026-12-02T18:34:38.1946186Z   GOFLAGS: 
+2026-12-02T18:34:38.1946418Z ##[endgroup]
+2026-12-02T18:34:38.8731549Z HEAD 64a2951d161ac916f32860e7e3296468dc6456b0
+2026-12-02T18:34:38.8732715Z tree 44077c3a2a3a6437d95b86cb61239f8d63faa444
+2026-12-02T18:34:38.8733535Z tool module subtree 755ffc0c2465959fa5528d07b5c079154e8e4feb
+2026-12-02T18:34:38.8734356Z workflow blob a05145b14329b6e58e4ec961d8f151d7ef47e628
+2026-12-02T18:34:38.8735112Z GITHUB_REF refs/heads/evidence/c9-run-1
+2026-12-02T18:34:38.8736189Z GITHUB_WORKFLOW_REF XKHoshizora/specmetry/.github/workflows/c9-evidence.yml@refs/heads/evidence/c9-run-1
+2026-12-02T18:34:38.8737661Z GITHUB_WORKFLOW_SHA 64a2951d161ac916f32860e7e3296468dc6456b0
+2026-12-02T18:34:38.9112765Z go version go1.27.3 windows/amd64
+2026-12-02T18:34:38.9139007Z go on PATH /c/hostedtoolcache/windows/go/1.27.3/x64/bin/go
+2026-12-02T18:34:39.0088264Z 83b7ba66215e696414fa49462d0db2da4f4cf15c7bebd42f0b189fa04866999d */c/hostedtoolcache/windows/go/1.27.3/x64/bin/go
+2026-12-02T18:34:39.0305386Z ##[group]Run set -euo pipefail
+2026-12-02T18:34:39.0305792Z [36;1mset -euo pipefail[0m
+2026-12-02T18:34:39.0306090Z [36;1mfail() { echo "$1" >&2; exit 1; }[0m
+2026-12-02T18:34:39.0306406Z [36;1mgo mod download[0m
+2026-12-02T18:34:39.0306812Z [36;1mgomod=$(git rev-parse HEAD:go.mod) || fail "cannot read the go.mod blob"[0m
+2026-12-02T18:34:39.0307326Z [36;1m[ -n "$gomod" ] || fail "the go.mod blob is empty"[0m
+2026-12-02T18:34:39.0308230Z [36;1mgosum=$(git rev-parse HEAD:go.sum) || fail "cannot read the go.sum blob"[0m
+2026-12-02T18:34:39.0308699Z [36;1m[ -n "$gosum" ] || fail "the go.sum blob is empty"[0m
+2026-12-02T18:34:39.0309031Z [36;1mecho "go.mod blob $gomod"[0m
+2026-12-02T18:34:39.0309301Z [36;1mecho "go.sum blob $gosum"[0m
+2026-12-02T18:34:39.0309703Z [36;1mstatus=$(git status --porcelain) || fail "cannot read the worktree status"[0m
+2026-12-02T18:34:39.0310223Z [36;1m[ -z "$status" ] || fail "the module download changed the worktree"[0m
+2026-12-02T18:34:39.0327303Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-02T18:34:39.0327688Z env:
+2026-12-02T18:34:39.0327863Z   GOTOOLCHAIN: local
+2026-12-02T18:34:39.0328064Z   GOFLAGS: 
+2026-12-02T18:34:39.0328229Z ##[endgroup]
+2026-12-02T18:34:52.9989573Z go.mod blob 9ab4969f9b2144f2440c56446c7ab696a5dc6dcf
+2026-12-02T18:34:52.9990248Z go.sum blob 3a2bc63c20a9aa198e39c4a826e03de1497d3449
+2026-12-02T18:34:53.0678561Z ##[group]Run $go = (Get-Command go).Source
+2026-12-02T18:34:53.0679005Z [36;1m$go = (Get-Command go).Source[0m
+2026-12-02T18:34:53.0679393Z [36;1m$goroot = Split-Path -Parent (Split-Path -Parent $go)[0m
+2026-12-02T18:34:53.0679804Z [36;1m$i = Get-Item -LiteralPath $goroot -Force[0m
+2026-12-02T18:34:53.0680122Z [36;1m"go on PATH: $go"[0m
+2026-12-02T18:34:53.0680407Z [36;1m"GOROOT on PATH: $goroot ($($i.LinkType))"[0m
+2026-12-02T18:34:53.0680747Z [36;1mif ($i.LinkType -eq 'Junction') {[0m
+2026-12-02T18:34:53.0681061Z [36;1m  $targets = @($i.Target)[0m
+2026-12-02T18:34:53.0681369Z [36;1m  if ($targets.Count -ne 1) {[0m
+2026-12-02T18:34:53.0682098Z [36;1m    throw "the junction does not have exactly one target: $($targets -join ',')"[0m
+2026-12-02T18:34:53.0682567Z [36;1m  }[0m
+2026-12-02T18:34:53.0682783Z [36;1m  $target = $targets[0][0m
+2026-12-02T18:34:53.0683093Z [36;1m  if ([string]::IsNullOrEmpty($target)) {[0m
+2026-12-02T18:34:53.0684399Z [36;1m    throw "the junction's target is empty"[0m
+2026-12-02T18:34:53.0684724Z [36;1m  }[0m
+2026-12-02T18:34:53.0685046Z [36;1m  if (-not [System.IO.Path]::IsPathFullyQualified($target)) {[0m
+2026-12-02T18:34:53.0685590Z [36;1m    throw "the junction's target is not a fully qualified path: $target"[0m
+2026-12-02T18:34:53.0686017Z [36;1m  }[0m
+2026-12-02T18:34:53.0686242Z [36;1m  $bin = Join-Path $target 'bin'[0m
+2026-12-02T18:34:53.0686564Z [36;1m  $real = Join-Path $bin 'go.exe'[0m
+2026-12-02T18:34:53.0686890Z [36;1m  "the junction's target bin: $bin"[0m
+2026-12-02T18:34:53.0687324Z [36;1m  $onPath = (Get-FileHash -Algorithm SHA256 -LiteralPath $go).Hash[0m
+2026-12-02T18:34:53.0687887Z [36;1m  $atTarget = (Get-FileHash -Algorithm SHA256 -LiteralPath $real).Hash[0m
+2026-12-02T18:34:53.0688357Z [36;1m  "SHA-256 of go.exe on PATH: $onPath"[0m
+2026-12-02T18:34:53.0688718Z [36;1m  "SHA-256 of the target's go.exe: $atTarget"[0m
+2026-12-02T18:34:53.0689086Z [36;1m  if ($onPath -ne $atTarget) {[0m
+2026-12-02T18:34:53.0689467Z [36;1m    throw "the target's go.exe is not the go.exe on PATH"[0m
+2026-12-02T18:34:53.0689832Z [36;1m  }[0m
+2026-12-02T18:34:53.0690102Z [36;1m  Add-Content -Path $env:GITHUB_PATH -Value $bin[0m
+2026-12-02T18:34:53.0690451Z [36;1m} else {[0m
+2026-12-02T18:34:53.0690690Z [36;1m  "no junction: PATH unchanged"[0m
+2026-12-02T18:34:53.0690977Z [36;1m}[0m
+2026-12-02T18:34:53.1102753Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-02T18:34:53.1103354Z env:
+2026-12-02T18:34:53.1103661Z   GOTOOLCHAIN: local
+2026-12-02T18:34:53.1104002Z   GOFLAGS: 
+2026-12-02T18:34:53.1104296Z ##[endgroup]
+2026-12-02T18:34:53.8499969Z go on PATH: C:\hostedtoolcache\windows\go\1.27.3\x64\bin\go.exe
+2026-12-02T18:34:53.8543726Z GOROOT on PATH: C:\hostedtoolcache\windows\go\1.27.3\x64 (Junction)
+2026-12-02T18:34:53.8691592Z the junction's target bin: D:\hostedtoolcache\windows\go\1.27.3\x64\bin
+2026-12-02T18:34:53.9578276Z SHA-256 of go.exe on PATH: 83B7BA66215E696414FA49462D0DB2DA4F4CF15C7BEBD42F0B189FA04866999D
+2026-12-02T18:34:53.9580047Z SHA-256 of the target's go.exe: 83B7BA66215E696414FA49462D0DB2DA4F4CF15C7BEBD42F0B189FA04866999D
+2026-12-02T18:34:54.0339682Z ##[group]Run set -euo pipefail
+2026-12-02T18:34:54.0340101Z [36;1mset -euo pipefail[0m
+2026-12-02T18:34:54.0340423Z [36;1mfail() { echo "$1" >&2; exit 1; }[0m
+2026-12-02T18:34:54.0340849Z [36;1mgobin=$(command -v go) || fail "go is not on PATH"[0m
+2026-12-02T18:34:54.0341298Z [36;1m[ -n "$gobin" ] || fail "go is not on PATH"[0m
+2026-12-02T18:34:54.0341668Z [36;1mecho "go on PATH $gobin"[0m
+2026-12-02T18:34:54.0341970Z [36;1mgo version[0m
+2026-12-02T18:34:54.0342298Z [36;1mgo test -tags c9evidence_run -count=1 -v ./run/[0m
+2026-12-02T18:34:54.0359895Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-02T18:34:54.0360373Z env:
+2026-12-02T18:34:54.0360583Z   GOTOOLCHAIN: local
+2026-12-02T18:34:54.0360833Z   GOFLAGS: 
+2026-12-02T18:34:54.0361056Z   C9EVIDENCE_R: D:\a\specmetry\specmetry
+2026-12-02T18:34:54.0361413Z   C9EVIDENCE_RECORDS: D:\a\_temp/c9evidence-records
+2026-12-02T18:34:54.0361754Z ##[endgroup]
+2026-12-02T18:34:54.0921556Z go on PATH /d/hostedtoolcache/windows/go/1.27.3/x64/bin/go
+2026-12-02T18:34:54.1481589Z go version go1.27.3 windows/amd64
+2026-12-02T18:35:10.3231798Z === RUN   TestEvidence
+2026-12-02T18:35:22.0627350Z --- PASS: TestEvidence (11.74s)
+2026-12-02T18:35:22.0627873Z PASS
+2026-12-02T18:35:22.0637452Z c9evidence: provisional 2 incomplete
+2026-12-02T18:35:22.0638027Z c9evidence: failure-count 218
+2026-12-02T18:35:22.0639383Z c9evidence: failure "R windows/amd64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0641854Z c9evidence: failure "R windows/amd64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa.go production-cgo0: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0644353Z c9evidence: failure "R windows/amd64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0646410Z c9evidence: failure "R windows/amd64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa.go production-cgo1: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0648828Z c9evidence: failure "R windows/amd64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa_legacy.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0650820Z c9evidence: failure "R windows/amd64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa_legacy.go production-cgo0: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0652837Z c9evidence: failure "R windows/amd64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa_legacy.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0654826Z c9evidence: failure "R windows/amd64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa_legacy.go production-cgo1: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0656815Z c9evidence: failure "R windows/amd64: J-3 crypto/hpke [import outside standard library and x/sys/real] at step 5 crypto/hpke aead.go production-cgo0: golang.org/x/crypto/chacha20poly1305"
+2026-12-02T18:35:22.0658891Z c9evidence: failure "R windows/amd64: J-3 crypto/hpke [import outside standard library and x/sys/real] at step 5 crypto/hpke aead.go production-cgo1: golang.org/x/crypto/chacha20poly1305"
+2026-12-02T18:35:22.0661320Z c9evidence: failure "R windows/amd64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls cipher_suites.go production-cgo0: golang.org/x/crypto/chacha20poly1305"
+2026-12-02T18:35:22.0663704Z c9evidence: failure "R windows/amd64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls cipher_suites.go production-cgo1: golang.org/x/crypto/chacha20poly1305"
+2026-12-02T18:35:22.0668276Z c9evidence: failure "R windows/amd64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls ech.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0670321Z c9evidence: failure "R windows/amd64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls ech.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0672391Z c9evidence: failure "R windows/amd64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls handshake_messages.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0674493Z c9evidence: failure "R windows/amd64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls handshake_messages.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0676468Z c9evidence: failure "R windows/amd64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls ticket.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0678740Z c9evidence: failure "R windows/amd64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls ticket.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0680705Z c9evidence: failure "R windows/amd64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 parser.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0682753Z c9evidence: failure "R windows/amd64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 parser.go production-cgo0: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0684999Z c9evidence: failure "R windows/amd64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 parser.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0687241Z c9evidence: failure "R windows/amd64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 parser.go production-cgo1: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0689244Z c9evidence: failure "R windows/amd64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 x509.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0691280Z c9evidence: failure "R windows/amd64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 x509.go production-cgo0: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0693307Z c9evidence: failure "R windows/amd64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 x509.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0695331Z c9evidence: failure "R windows/amd64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 x509.go production-cgo1: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0697303Z c9evidence: failure "R windows/amd64: J-3 net [import outside standard library and x/sys/real] at step 5 net dnsclient.go production-cgo0: golang.org/x/net/dns/dnsmessage"
+2026-12-02T18:35:22.0699197Z c9evidence: failure "R windows/amd64: J-3 net [import outside standard library and x/sys/real] at step 5 net dnsclient.go production-cgo1: golang.org/x/net/dns/dnsmessage"
+2026-12-02T18:35:22.0701108Z c9evidence: failure "R windows/amd64: J-3 net [import outside standard library and x/sys/real] at step 5 net dnsclient_unix.go production-cgo0: golang.org/x/net/dns/dnsmessage"
+2026-12-02T18:35:22.0702994Z c9evidence: failure "R windows/amd64: J-3 net [import outside standard library and x/sys/real] at step 5 net dnsclient_unix.go production-cgo1: golang.org/x/net/dns/dnsmessage"
+2026-12-02T18:35:22.0705137Z c9evidence: failure "R windows/amd64: J-3 net [import outside standard library and x/sys/real] at step 5 net lookup.go production-cgo0: golang.org/x/net/dns/dnsmessage"
+2026-12-02T18:35:22.0707727Z c9evidence: failure "R windows/amd64: J-3 net [import outside standard library and x/sys/real] at step 5 net lookup.go production-cgo1: golang.org/x/net/dns/dnsmessage"
+2026-12-02T18:35:22.0709697Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http client.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0711596Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http client.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0713492Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http header.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0715410Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http header.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0717334Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http http.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0719231Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http http.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0721132Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http request.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0722986Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http request.go production-cgo0: golang.org/x/net/idna"
+2026-12-02T18:35:22.0725268Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http request.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0727089Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http request.go production-cgo1: golang.org/x/net/idna"
+2026-12-02T18:35:22.0728885Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http response.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0730789Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http response.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0732628Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http server.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0734469Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http server.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0736340Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http transfer.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0738211Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http transfer.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0740040Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http transport.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0741928Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http transport.go production-cgo0: golang.org/x/net/http/httpproxy"
+2026-12-02T18:35:22.0744036Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http transport.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0746082Z c9evidence: failure "R windows/amd64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http transport.go production-cgo1: golang.org/x/net/http/httpproxy"
+2026-12-02T18:35:22.0748117Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 frame.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0750259Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 frame.go production-cgo0: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.0752390Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 frame.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0754590Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 frame.go production-cgo1: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.0756763Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 http2.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0759014Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 http2.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0761304Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 server.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0764813Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 server.go production-cgo0: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.0767122Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 server.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0769522Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 server.go production-cgo1: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.0771838Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 transport.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0774226Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 transport.go production-cgo0: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.0776469Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 transport.go production-cgo0: golang.org/x/net/idna"
+2026-12-02T18:35:22.0778729Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 transport.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0781043Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 transport.go production-cgo1: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.0783351Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 transport.go production-cgo1: golang.org/x/net/idna"
+2026-12-02T18:35:22.0786116Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 write.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0788536Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 write.go production-cgo0: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.0790886Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 write.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0793240Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 write.go production-cgo1: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.0795740Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/httpcommon [import outside standard library and x/sys/real] at step 5 net/http/internal/httpcommon httpcommon.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0798305Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/httpcommon [import outside standard library and x/sys/real] at step 5 net/http/internal/httpcommon httpcommon.go production-cgo0: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.0800839Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/httpcommon [import outside standard library and x/sys/real] at step 5 net/http/internal/httpcommon httpcommon.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0803360Z c9evidence: failure "R windows/amd64: J-3 net/http/internal/httpcommon [import outside standard library and x/sys/real] at step 5 net/http/internal/httpcommon httpcommon.go production-cgo1: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.0806418Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/chacha20 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20 chacha_generic.go production-cgo0: golang.org/x/crypto/internal/alias"
+2026-12-02T18:35:22.0809208Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/chacha20 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20 chacha_generic.go production-cgo1: golang.org/x/crypto/internal/alias"
+2026-12-02T18:35:22.0812161Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_amd64.go production-cgo0: golang.org/x/crypto/internal/alias"
+2026-12-02T18:35:22.0815114Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_amd64.go production-cgo1: golang.org/x/crypto/internal/alias"
+2026-12-02T18:35:22.0818027Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_generic.go production-cgo0: golang.org/x/crypto/chacha20"
+2026-12-02T18:35:22.0820989Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_generic.go production-cgo0: golang.org/x/crypto/internal/alias"
+2026-12-02T18:35:22.0824035Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_generic.go production-cgo0: golang.org/x/crypto/internal/poly1305"
+2026-12-02T18:35:22.0827954Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_generic.go production-cgo1: golang.org/x/crypto/chacha20"
+2026-12-02T18:35:22.0831092Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_generic.go production-cgo1: golang.org/x/crypto/internal/alias"
+2026-12-02T18:35:22.0834194Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_generic.go production-cgo1: golang.org/x/crypto/internal/poly1305"
+2026-12-02T18:35:22.0837141Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 xchacha20poly1305.go production-cgo0: golang.org/x/crypto/chacha20"
+2026-12-02T18:35:22.0840406Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 xchacha20poly1305.go production-cgo1: golang.org/x/crypto/chacha20"
+2026-12-02T18:35:22.0843142Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/cryptobyte [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/cryptobyte asn1.go production-cgo0: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0846022Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/crypto/cryptobyte [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/cryptobyte asn1.go production-cgo1: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0849063Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/net/http/httpguts [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/http/httpguts httplex.go production-cgo0: golang.org/x/net/idna"
+2026-12-02T18:35:22.0851600Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/net/http/httpguts [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/http/httpguts httplex.go production-cgo1: golang.org/x/net/idna"
+2026-12-02T18:35:22.0854157Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/net/http/httpproxy [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/http/httpproxy proxy.go production-cgo0: golang.org/x/net/idna"
+2026-12-02T18:35:22.0856680Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/net/http/httpproxy [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/http/httpproxy proxy.go production-cgo1: golang.org/x/net/idna"
+2026-12-02T18:35:22.0859173Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/net/idna [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/idna idna.go production-cgo0: golang.org/x/text/secure/bidirule"
+2026-12-02T18:35:22.0861470Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/net/idna [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/idna idna.go production-cgo0: golang.org/x/text/unicode/bidi"
+2026-12-02T18:35:22.0863810Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/net/idna [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/idna idna.go production-cgo0: golang.org/x/text/unicode/norm"
+2026-12-02T18:35:22.0866452Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/net/idna [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/idna idna.go production-cgo1: golang.org/x/text/secure/bidirule"
+2026-12-02T18:35:22.0868767Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/net/idna [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/idna idna.go production-cgo1: golang.org/x/text/unicode/bidi"
+2026-12-02T18:35:22.0871324Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/net/idna [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/idna idna.go production-cgo1: golang.org/x/text/unicode/norm"
+2026-12-02T18:35:22.0873907Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/text/secure/bidirule [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/secure/bidirule bidirule.go production-cgo0: golang.org/x/text/transform"
+2026-12-02T18:35:22.0876587Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/text/secure/bidirule [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/secure/bidirule bidirule.go production-cgo0: golang.org/x/text/unicode/bidi"
+2026-12-02T18:35:22.0879330Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/text/secure/bidirule [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/secure/bidirule bidirule.go production-cgo1: golang.org/x/text/transform"
+2026-12-02T18:35:22.0881995Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/text/secure/bidirule [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/secure/bidirule bidirule.go production-cgo1: golang.org/x/text/unicode/bidi"
+2026-12-02T18:35:22.0884633Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/text/unicode/norm [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/unicode/norm normalize.go production-cgo0: golang.org/x/text/transform"
+2026-12-02T18:35:22.0887487Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/text/unicode/norm [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/unicode/norm normalize.go production-cgo1: golang.org/x/text/transform"
+2026-12-02T18:35:22.0890244Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/text/unicode/norm [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/unicode/norm transform.go production-cgo0: golang.org/x/text/transform"
+2026-12-02T18:35:22.0892879Z c9evidence: failure "R windows/amd64: J-3 vendor/golang.org/x/text/unicode/norm [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/unicode/norm transform.go production-cgo1: golang.org/x/text/transform"
+2026-12-02T18:35:22.0894712Z c9evidence: failure "R windows/amd64: unevaluated K: stage B has a failed or unevaluated check"
+2026-12-02T18:35:22.0895731Z c9evidence: failure "R windows/amd64: unevaluated S: stage B has a failed or unevaluated check"
+2026-12-02T18:35:22.0897263Z c9evidence: failure "R windows/arm64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0899400Z c9evidence: failure "R windows/arm64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa.go production-cgo0: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0901415Z c9evidence: failure "R windows/arm64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0903438Z c9evidence: failure "R windows/arm64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa.go production-cgo1: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0905785Z c9evidence: failure "R windows/arm64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa_legacy.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0907880Z c9evidence: failure "R windows/arm64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa_legacy.go production-cgo0: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0910176Z c9evidence: failure "R windows/arm64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa_legacy.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0912412Z c9evidence: failure "R windows/arm64: J-3 crypto/ecdsa [import outside standard library and x/sys/real] at step 5 crypto/ecdsa ecdsa_legacy.go production-cgo1: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0914620Z c9evidence: failure "R windows/arm64: J-3 crypto/hpke [import outside standard library and x/sys/real] at step 5 crypto/hpke aead.go production-cgo0: golang.org/x/crypto/chacha20poly1305"
+2026-12-02T18:35:22.0916772Z c9evidence: failure "R windows/arm64: J-3 crypto/hpke [import outside standard library and x/sys/real] at step 5 crypto/hpke aead.go production-cgo1: golang.org/x/crypto/chacha20poly1305"
+2026-12-02T18:35:22.0918942Z c9evidence: failure "R windows/arm64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls cipher_suites.go production-cgo0: golang.org/x/crypto/chacha20poly1305"
+2026-12-02T18:35:22.0921183Z c9evidence: failure "R windows/arm64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls cipher_suites.go production-cgo1: golang.org/x/crypto/chacha20poly1305"
+2026-12-02T18:35:22.0923326Z c9evidence: failure "R windows/arm64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls ech.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0925614Z c9evidence: failure "R windows/arm64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls ech.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0927729Z c9evidence: failure "R windows/arm64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls handshake_messages.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0930094Z c9evidence: failure "R windows/arm64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls handshake_messages.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0932231Z c9evidence: failure "R windows/arm64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls ticket.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0934291Z c9evidence: failure "R windows/arm64: J-3 crypto/tls [import outside standard library and x/sys/real] at step 5 crypto/tls ticket.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0936375Z c9evidence: failure "R windows/arm64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 parser.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0938491Z c9evidence: failure "R windows/arm64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 parser.go production-cgo0: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0940626Z c9evidence: failure "R windows/arm64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 parser.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0942743Z c9evidence: failure "R windows/arm64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 parser.go production-cgo1: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0944836Z c9evidence: failure "R windows/arm64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 x509.go production-cgo0: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0947220Z c9evidence: failure "R windows/arm64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 x509.go production-cgo0: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0949316Z c9evidence: failure "R windows/arm64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 x509.go production-cgo1: golang.org/x/crypto/cryptobyte"
+2026-12-02T18:35:22.0951588Z c9evidence: failure "R windows/arm64: J-3 crypto/x509 [import outside standard library and x/sys/real] at step 5 crypto/x509 x509.go production-cgo1: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.0953636Z c9evidence: failure "R windows/arm64: J-3 net [import outside standard library and x/sys/real] at step 5 net dnsclient.go production-cgo0: golang.org/x/net/dns/dnsmessage"
+2026-12-02T18:35:22.0955577Z c9evidence: failure "R windows/arm64: J-3 net [import outside standard library and x/sys/real] at step 5 net dnsclient.go production-cgo1: golang.org/x/net/dns/dnsmessage"
+2026-12-02T18:35:22.0957558Z c9evidence: failure "R windows/arm64: J-3 net [import outside standard library and x/sys/real] at step 5 net dnsclient_unix.go production-cgo0: golang.org/x/net/dns/dnsmessage"
+2026-12-02T18:35:22.0959552Z c9evidence: failure "R windows/arm64: J-3 net [import outside standard library and x/sys/real] at step 5 net dnsclient_unix.go production-cgo1: golang.org/x/net/dns/dnsmessage"
+2026-12-02T18:35:22.0961507Z c9evidence: failure "R windows/arm64: J-3 net [import outside standard library and x/sys/real] at step 5 net lookup.go production-cgo0: golang.org/x/net/dns/dnsmessage"
+2026-12-02T18:35:22.0963401Z c9evidence: failure "R windows/arm64: J-3 net [import outside standard library and x/sys/real] at step 5 net lookup.go production-cgo1: golang.org/x/net/dns/dnsmessage"
+2026-12-02T18:35:22.0965412Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http client.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0968251Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http client.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0970612Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http header.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0972995Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http header.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0975074Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http http.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0977130Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http http.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0979250Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http request.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0981117Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http request.go production-cgo0: golang.org/x/net/idna"
+2026-12-02T18:35:22.0983184Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http request.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0985009Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http request.go production-cgo1: golang.org/x/net/idna"
+2026-12-02T18:35:22.0986828Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http response.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0988699Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http response.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0990657Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http server.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0993115Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http server.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0994869Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http transfer.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0996557Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http transfer.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.0998241Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http transport.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1000478Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http transport.go production-cgo0: golang.org/x/net/http/httpproxy"
+2026-12-02T18:35:22.1002293Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http transport.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1003845Z c9evidence: failure "R windows/arm64: J-3 net/http [import outside standard library and x/sys/real] at step 5 net/http transport.go production-cgo1: golang.org/x/net/http/httpproxy"
+2026-12-02T18:35:22.1005532Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 frame.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1007330Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 frame.go production-cgo0: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.1009277Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 frame.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1010987Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 frame.go production-cgo1: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.1012637Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 http2.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1014317Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 http2.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1016026Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 server.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1017698Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 server.go production-cgo0: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.1019367Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 server.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1021353Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 server.go production-cgo1: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.1022945Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 transport.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1024680Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 transport.go production-cgo0: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.1026269Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 transport.go production-cgo0: golang.org/x/net/idna"
+2026-12-02T18:35:22.1027836Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 transport.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1029428Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 transport.go production-cgo1: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.1030900Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 transport.go production-cgo1: golang.org/x/net/idna"
+2026-12-02T18:35:22.1032329Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 write.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1033770Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 write.go production-cgo0: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.1035210Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 write.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1036769Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/http2 [import outside standard library and x/sys/real] at step 5 net/http/internal/http2 write.go production-cgo1: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.1038297Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/httpcommon [import outside standard library and x/sys/real] at step 5 net/http/internal/httpcommon httpcommon.go production-cgo0: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1039887Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/httpcommon [import outside standard library and x/sys/real] at step 5 net/http/internal/httpcommon httpcommon.go production-cgo0: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.1041845Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/httpcommon [import outside standard library and x/sys/real] at step 5 net/http/internal/httpcommon httpcommon.go production-cgo1: golang.org/x/net/http/httpguts"
+2026-12-02T18:35:22.1043427Z c9evidence: failure "R windows/arm64: J-3 net/http/internal/httpcommon [import outside standard library and x/sys/real] at step 5 net/http/internal/httpcommon httpcommon.go production-cgo1: golang.org/x/net/http2/hpack"
+2026-12-02T18:35:22.1045080Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/crypto/chacha20 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20 chacha_generic.go production-cgo0: golang.org/x/crypto/internal/alias"
+2026-12-02T18:35:22.1046841Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/crypto/chacha20 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20 chacha_generic.go production-cgo1: golang.org/x/crypto/internal/alias"
+2026-12-02T18:35:22.1048672Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_generic.go production-cgo0: golang.org/x/crypto/chacha20"
+2026-12-02T18:35:22.1050770Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_generic.go production-cgo0: golang.org/x/crypto/internal/alias"
+2026-12-02T18:35:22.1052689Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_generic.go production-cgo0: golang.org/x/crypto/internal/poly1305"
+2026-12-02T18:35:22.1054541Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_generic.go production-cgo1: golang.org/x/crypto/chacha20"
+2026-12-02T18:35:22.1056368Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_generic.go production-cgo1: golang.org/x/crypto/internal/alias"
+2026-12-02T18:35:22.1058228Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 chacha20poly1305_generic.go production-cgo1: golang.org/x/crypto/internal/poly1305"
+2026-12-02T18:35:22.1060040Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 xchacha20poly1305.go production-cgo0: golang.org/x/crypto/chacha20"
+2026-12-02T18:35:22.1062374Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/crypto/chacha20poly1305 [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/chacha20poly1305 xchacha20poly1305.go production-cgo1: golang.org/x/crypto/chacha20"
+2026-12-02T18:35:22.1065004Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/crypto/cryptobyte [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/cryptobyte asn1.go production-cgo0: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.1066619Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/crypto/cryptobyte [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/crypto/cryptobyte asn1.go production-cgo1: golang.org/x/crypto/cryptobyte/asn1"
+2026-12-02T18:35:22.1068190Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/net/http/httpguts [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/http/httpguts httplex.go production-cgo0: golang.org/x/net/idna"
+2026-12-02T18:35:22.1069706Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/net/http/httpguts [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/http/httpguts httplex.go production-cgo1: golang.org/x/net/idna"
+2026-12-02T18:35:22.1071233Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/net/http/httpproxy [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/http/httpproxy proxy.go production-cgo0: golang.org/x/net/idna"
+2026-12-02T18:35:22.1072752Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/net/http/httpproxy [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/http/httpproxy proxy.go production-cgo1: golang.org/x/net/idna"
+2026-12-02T18:35:22.1074236Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/net/idna [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/idna idna.go production-cgo0: golang.org/x/text/secure/bidirule"
+2026-12-02T18:35:22.1075656Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/net/idna [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/idna idna.go production-cgo0: golang.org/x/text/unicode/bidi"
+2026-12-02T18:35:22.1077156Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/net/idna [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/idna idna.go production-cgo0: golang.org/x/text/unicode/norm"
+2026-12-02T18:35:22.1078577Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/net/idna [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/idna idna.go production-cgo1: golang.org/x/text/secure/bidirule"
+2026-12-02T18:35:22.1079994Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/net/idna [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/idna idna.go production-cgo1: golang.org/x/text/unicode/bidi"
+2026-12-02T18:35:22.1081844Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/net/idna [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/net/idna idna.go production-cgo1: golang.org/x/text/unicode/norm"
+2026-12-02T18:35:22.1083375Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/text/secure/bidirule [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/secure/bidirule bidirule.go production-cgo0: golang.org/x/text/transform"
+2026-12-02T18:35:22.1084986Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/text/secure/bidirule [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/secure/bidirule bidirule.go production-cgo0: golang.org/x/text/unicode/bidi"
+2026-12-02T18:35:22.1086589Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/text/secure/bidirule [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/secure/bidirule bidirule.go production-cgo1: golang.org/x/text/transform"
+2026-12-02T18:35:22.1088194Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/text/secure/bidirule [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/secure/bidirule bidirule.go production-cgo1: golang.org/x/text/unicode/bidi"
+2026-12-02T18:35:22.1089918Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/text/unicode/norm [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/unicode/norm normalize.go production-cgo0: golang.org/x/text/transform"
+2026-12-02T18:35:22.1091470Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/text/unicode/norm [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/unicode/norm normalize.go production-cgo1: golang.org/x/text/transform"
+2026-12-02T18:35:22.1093019Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/text/unicode/norm [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/unicode/norm transform.go production-cgo0: golang.org/x/text/transform"
+2026-12-02T18:35:22.1094582Z c9evidence: failure "R windows/arm64: J-3 vendor/golang.org/x/text/unicode/norm [import outside standard library and x/sys/real] at step 5 vendor/golang.org/x/text/unicode/norm transform.go production-cgo1: golang.org/x/text/transform"
+2026-12-02T18:35:22.1095672Z c9evidence: failure "R windows/arm64: unevaluated K: stage B has a failed or unevaluated check"
+2026-12-02T18:35:22.1096300Z c9evidence: failure "R windows/arm64: unevaluated S: stage B has a failed or unevaluated check"
+2026-12-02T18:35:22.1096755Z c9evidence: pending-count 0
+2026-12-02T18:35:22.1097236Z c9evidence: record closeout.jsonl 40669 f6b2e7200e4efb277ee5f2443d0ccc5bced65454356aa0370deaccc63033c89a
+2026-12-02T18:35:22.1097973Z c9evidence: record controls.jsonl 393537 210d994575035ccdd2ad4b6cab65b3cc922b29a0b0b0cc081031de1fe735f95b
+2026-12-02T18:35:22.1098695Z c9evidence: record derived.jsonl 4776055 b112d7e36ce38f0498468c2159328dc9b06aea229dae5c76edd3958e29157adb
+2026-12-02T18:35:22.1099396Z c9evidence: record raw.jsonl 4239815 f2f9629f0e0f93d7d24ec0b053f39da8a0a9f1d23338fa2cb69ab9664b6cd69d
+2026-12-02T18:35:22.1100094Z c9evidence: manifest manifest.txt 343 c5fe2ab54684e1067a9f4c7f44871c55482cbc7f68898f90a49f16033ac7ceb7
+2026-12-02T18:35:22.1101076Z c9evidence: end manifest-sha256 c5fe2ab54684e1067a9f4c7f44871c55482cbc7f68898f90a49f16033ac7ceb7 provisional 2 incomplete
+2026-12-02T18:35:22.1143537Z FAIL	github.com/XKHoshizora/specmetry/prototype/c9evidence/run	11.844s
+2026-12-02T18:35:22.1166711Z FAIL
+2026-12-02T18:35:22.3833783Z ##[error]Process completed with exit code 1.
+2026-12-02T18:35:22.4076205Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-12-02T18:35:22.4076608Z with:
+2026-12-02T18:35:22.4076844Z   name: c9evidence-records-windows-latest
+2026-12-02T18:35:22.4077169Z   path: D:\a\_temp/c9evidence-records
+2026-12-02T18:35:22.4077446Z   retention-days: 90
+2026-12-02T18:35:22.4077678Z   if-no-files-found: warn
+2026-12-02T18:35:22.4077931Z   compression-level: 6
+2026-12-02T18:35:22.4078168Z   overwrite: false
+2026-12-02T18:35:22.4078394Z   include-hidden-files: false
+2026-12-02T18:35:22.4078642Z   archive: true
+2026-12-02T18:35:22.4078860Z env:
+2026-12-02T18:35:22.4079045Z   GOTOOLCHAIN: local
+2026-12-02T18:35:22.4079262Z   GOFLAGS: 
+2026-12-02T18:35:22.4079453Z ##[endgroup]
+2026-12-02T18:35:22.6035908Z With the provided path, there will be 5 files uploaded
+2026-12-02T18:35:22.6041126Z Artifact name is valid!
+2026-12-02T18:35:22.6042188Z Root directory input is valid!
+2026-12-02T18:35:22.8517725Z Uploading artifact: c9evidence-records-windows-latest.zip
+2026-12-02T18:35:22.8560865Z Beginning upload of artifact content to blob storage
+2026-12-02T18:35:23.2360571Z Uploaded bytes 1670578
+2026-12-02T18:35:23.2532726Z Finished uploading artifact content to blob storage!
+2026-12-02T18:35:23.2534875Z SHA256 digest of uploaded artifact is 719b91407a93bc03e59c8cd6f44ec9db77036fbb14cac87b2b234bcad912bec8
+2026-12-02T18:35:23.2536182Z Finalizing artifact upload
+2026-12-02T18:35:23.6114652Z Artifact c9evidence-records-windows-latest successfully finalized. Artifact ID 15639913845
+2026-12-02T18:35:23.6118329Z Artifact c9evidence-records-windows-latest has been successfully uploaded! Final size is 1670578 bytes. Artifact ID is 15639913845
+2026-12-02T18:35:23.6123044Z Artifact download URL: https://github.com/XKHoshizora/specmetry/actions/runs/46941725474/artifacts/15639913845
+2026-12-02T18:35:23.6522646Z Post job cleanup.
+2026-12-02T18:35:23.8574647Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-02T18:35:23.8953454Z git version 2.56.1.windows.1
+2026-12-02T18:35:23.9028377Z Temporarily overriding HOME='D:\a\_temp\1889a8a9-8b32-4303-9333-9a04519785e9' before making global git config changes
+2026-12-02T18:35:23.9030099Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T18:35:23.9039792Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\specmetry\specmetry
+2026-12-02T18:35:23.9442959Z Removing SSH command configuration
+2026-12-02T18:35:23.9454339Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T18:35:23.9877701Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-02T18:35:24.5737164Z Removing HTTP extra header
+2026-12-02T18:35:24.5749875Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T18:35:24.6249176Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-02T18:35:25.2179427Z Removing includeIf entries pointing to credentials config files
+2026-12-02T18:35:25.2180923Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T18:35:25.2547984Z includeif.gitdir:D:/a/specmetry/specmetry/.git.path
+2026-12-02T18:35:25.2549705Z includeif.gitdir:D:/a/specmetry/specmetry/.git/worktrees/*.path
+2026-12-02T18:35:25.2550830Z includeif.gitdir:/github/workspace/.git.path
+2026-12-02T18:35:25.2551880Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T18:35:25.2597859Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/specmetry/specmetry/.git.path
+2026-12-02T18:35:25.2958919Z D:\a\_temp\git-credentials-bd26919d-848b-4e47-bfb0-d0f8e89515c1.config
+2026-12-02T18:35:25.3013192Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/specmetry/specmetry/.git.path D\:\\a\\_temp\\git\-credentials\-bd26919d\-848b\-4e47\-bfb0\-d0f8e89515c1\.config
+2026-12-02T18:35:25.3483506Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/specmetry/specmetry/.git/worktrees/*.path
+2026-12-02T18:35:25.3847437Z D:\a\_temp\git-credentials-bd26919d-848b-4e47-bfb0-d0f8e89515c1.config
+2026-12-02T18:35:25.3898489Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/specmetry/specmetry/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-bd26919d\-848b\-4e47\-bfb0\-d0f8e89515c1\.config
+2026-12-02T18:35:25.4316070Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-02T18:35:25.4675097Z /github/runner_temp/git-credentials-bd26919d-848b-4e47-bfb0-d0f8e89515c1.config
+2026-12-02T18:35:25.4736898Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-bd26919d\-848b\-4e47\-bfb0\-d0f8e89515c1\.config
+2026-12-02T18:35:25.5164984Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T18:35:25.5527417Z /github/runner_temp/git-credentials-bd26919d-848b-4e47-bfb0-d0f8e89515c1.config
+2026-12-02T18:35:25.5579455Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-bd26919d\-848b\-4e47\-bfb0\-d0f8e89515c1\.config
+2026-12-02T18:35:25.6004693Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-02T18:35:26.2106336Z Removing credentials config 'D:\a\_temp\git-credentials-bd26919d-848b-4e47-bfb0-d0f8e89515c1.config'
+2026-12-02T18:35:26.2321539Z Cleaning up orphan processes
