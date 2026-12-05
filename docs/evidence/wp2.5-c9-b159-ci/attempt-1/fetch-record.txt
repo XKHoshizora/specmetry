@@ -1,0 +1,22 @@
+Fetch record of run 47121469533, attempt 1 (PR #61 regular CI, pull_request, head a6d20af09150810bca2d9052e3462e13af6714bd).
+Written 2026-12-06 from the session transcript; times are the files' local mtimes (+0900) converted to UTC.
+
+1. 2026-12-05 about 14:47:16 to 14:47:29 UTC: one run of `python ciread.py 47121469533 ci-47121469533`.
+   - Saved run.json (attempt 1, completed/failure) and jobs.json.
+   - Saved the logs of the 5 completed jobs listed first: 144306344493 (Web), 144306344782 (Go tests windows-latest),
+     144306344942 (Go lint), 144306344945 (Go tests ubuntu-latest), 144306345062 (Go tests macos-latest),
+     and their skips-*.txt summaries.
+   - Then `gh api repos/XKHoshizora/specmetry/actions/jobs/144307190305/logs` (Build with dashboard (ubuntu-latest))
+     returned exit 1, "gh: HTTP 404". The script stopped there; no log file of that job exists.
+2. About 14:47:57 to 14:47:58 UTC: fetched once
+   - check-runs/144307190305/annotations -> annotations-144307190305.json (exit 0; 1 annotation,
+     "The hosted runner lost communication with the server. ...");
+   - check-runs/144307190305 -> checkrun-144307190305.json (exit 0; completed/failure, 14:00:06Z to 14:45:06Z).
+   In the same command, the logs of 144307190329 and 144307190372 were requested without
+   --allow-escape-sequences; gh refused to print them (exit 1, 0 bytes written). This was an error in my command,
+   not a GitHub failure.
+3. About 14:48:10 to 14:48:13 UTC: the same two logs fetched again with --allow-escape-sequences (exit 0),
+   overwriting the two 0-byte files: job-144307190329.log (Build with dashboard macos-latest, 23678 bytes)
+   and job-144307190372.log (Build with dashboard windows-latest, 23679 bytes).
+
+No retry of the 404 fetch was made. No rerun was made before the owner's authorization of 2026-12-06.

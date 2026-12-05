@@ -1,0 +1,309 @@
+﻿2026-12-03T13:58:47.3615337Z Current runner version: '2.338.2'
+2026-12-03T13:58:47.3643594Z ##[group]Runner Image Provisioner
+2026-12-03T13:58:47.3644841Z Hosted Compute Agent
+2026-12-03T13:58:47.3645504Z Version: 20261111.635
+2026-12-03T13:58:47.3646099Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T13:58:47.3646701Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T13:58:47.3647250Z Worker ID: {2633ce2c-7711-4567-b7bd-157f8039fcdc}
+2026-12-03T13:58:47.3647918Z Region: eastus2
+2026-12-03T13:58:47.3648386Z Cloud: Azure
+2026-12-03T13:58:47.3648859Z ##[endgroup]
+2026-12-03T13:58:47.3650003Z ##[group]Operating System
+2026-12-03T13:58:47.3650566Z Ubuntu
+2026-12-03T13:58:47.3651067Z 26.04.1
+2026-12-03T13:58:47.3651488Z LTS
+2026-12-03T13:58:47.3651937Z ##[endgroup]
+2026-12-03T13:58:47.3652404Z ##[group]Runner Image
+2026-12-03T13:58:47.3653200Z Image: ubuntu-26.04
+2026-12-03T13:58:47.3653731Z Version: 20261122.9.1
+2026-12-03T13:58:47.3654745Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T13:58:47.3655977Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-03T13:58:47.3656772Z ##[endgroup]
+2026-12-03T13:58:47.3657725Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T13:58:47.3659228Z Contents: read
+2026-12-03T13:58:47.3659786Z Metadata: read
+2026-12-03T13:58:47.3660243Z ##[endgroup]
+2026-12-03T13:58:47.3662163Z Secret source: Actions
+2026-12-03T13:58:47.3663622Z Cache mode: write
+2026-12-03T13:58:47.3664420Z Prepare workflow directory
+2026-12-03T13:58:47.3953230Z Prepare all required actions
+2026-12-03T13:58:47.4008540Z Getting action download info
+2026-12-03T13:58:47.7618580Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-03T13:58:47.8361963Z Download action repository 'actions/setup-go@v7.0.0' (SHA:b7ad1dad31e06c5925ef5d2fc7ad053ef454303e)
+2026-12-03T13:58:48.0344572Z Download action repository 'golangci/golangci-lint-action@v9.3.0' (SHA:ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a)
+2026-12-03T13:58:48.3396654Z Complete job name: Go lint
+2026-12-03T13:58:48.4204949Z ##[group]Run actions/checkout@v7.0.1
+2026-12-03T13:58:48.4206219Z with:
+2026-12-03T13:58:48.4206943Z   repository: XKHoshizora/specmetry
+2026-12-03T13:58:48.4214598Z   token: ***
+2026-12-03T13:58:48.4215321Z   ssh-strict: true
+2026-12-03T13:58:48.4216065Z   ssh-user: git
+2026-12-03T13:58:48.4216799Z   persist-credentials: true
+2026-12-03T13:58:48.4217611Z   clean: true
+2026-12-03T13:58:48.4218346Z   sparse-checkout-cone-mode: true
+2026-12-03T13:58:48.4219204Z   fetch-depth: 1
+2026-12-03T13:58:48.4219916Z   fetch-tags: false
+2026-12-03T13:58:48.4220646Z   show-progress: true
+2026-12-03T13:58:48.4221377Z   lfs: false
+2026-12-03T13:58:48.4222055Z   submodules: false
+2026-12-03T13:58:48.4222940Z   set-safe-directory: true
+2026-12-03T13:58:48.4223812Z   allow-unsafe-pr-checkout: false
+2026-12-03T13:58:48.4225141Z ##[endgroup]
+2026-12-03T13:58:48.6486953Z Syncing repository: XKHoshizora/specmetry
+2026-12-03T13:58:48.6489253Z ##[group]Getting Git version info
+2026-12-03T13:58:48.6491059Z Working directory is '/home/runner/work/specmetry/specmetry'
+2026-12-03T13:58:48.6493186Z [command]/usr/bin/git version
+2026-12-03T13:58:48.6494284Z git version 2.56.1
+2026-12-03T13:58:48.6505650Z ##[endgroup]
+2026-12-03T13:58:48.6514006Z Temporarily overriding HOME='/home/runner/work/_temp/0e4c3f2e-7794-4467-83fc-b0d6597d7932' before making global git config changes
+2026-12-03T13:58:48.6516676Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T13:58:48.6519152Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/specmetry/specmetry
+2026-12-03T13:58:48.6567493Z Deleting the contents of '/home/runner/work/specmetry/specmetry'
+2026-12-03T13:58:48.6569675Z ##[group]Determining repository object format
+2026-12-03T13:58:48.6571474Z ##[endgroup]
+2026-12-03T13:58:48.6573030Z ##[group]Initializing the repository
+2026-12-03T13:58:48.6574382Z [command]/usr/bin/git init /home/runner/work/specmetry/specmetry
+2026-12-03T13:58:48.6651379Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T13:58:48.6653444Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T13:58:48.6655400Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T13:58:48.6657069Z hint: call:
+2026-12-03T13:58:48.6658159Z hint:
+2026-12-03T13:58:48.6659453Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T13:58:48.6660982Z hint:
+2026-12-03T13:58:48.6662159Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T13:58:48.6664378Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T13:58:48.6665854Z hint:
+2026-12-03T13:58:48.6666971Z hint: 	git branch -m <name>
+2026-12-03T13:58:48.6668198Z hint:
+2026-12-03T13:58:48.6669422Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T13:58:48.6671276Z Initialized empty Git repository in /home/runner/work/specmetry/specmetry/.git/
+2026-12-03T13:58:48.6674520Z [command]/usr/bin/git remote add origin https://github.com/XKHoshizora/specmetry
+2026-12-03T13:58:48.6715537Z ##[endgroup]
+2026-12-03T13:58:48.6717104Z ##[group]Disabling automatic garbage collection
+2026-12-03T13:58:48.6718812Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T13:58:48.6746554Z ##[endgroup]
+2026-12-03T13:58:48.6748257Z ##[group]Setting up auth
+2026-12-03T13:58:48.6749518Z Removing SSH command configuration
+2026-12-03T13:58:48.6751457Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T13:58:48.6778329Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T13:58:48.7094869Z Removing HTTP extra header
+2026-12-03T13:58:48.7099403Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T13:58:48.7131711Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T13:58:48.7353845Z Removing includeIf entries pointing to credentials config files
+2026-12-03T13:58:48.7358186Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T13:58:48.7386779Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T13:58:48.7616945Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9bea90c9-73c5-4fcb-9395-77015429178e.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T13:58:48.7649343Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/specmetry/specmetry/.git.path /home/runner/work/_temp/git-credentials-9bea90c9-73c5-4fcb-9395-77015429178e.config
+2026-12-03T13:58:48.7676758Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/specmetry/specmetry/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9bea90c9-73c5-4fcb-9395-77015429178e.config
+2026-12-03T13:58:48.7705927Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9bea90c9-73c5-4fcb-9395-77015429178e.config
+2026-12-03T13:58:48.7802227Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9bea90c9-73c5-4fcb-9395-77015429178e.config
+2026-12-03T13:58:48.7827849Z ##[endgroup]
+2026-12-03T13:58:48.7832614Z ##[group]Fetching the repository
+2026-12-03T13:58:48.7835021Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ee7e99b5e8a0a43ef2350cc103315f76bb28f2ee:refs/remotes/pull/61/merge
+2026-12-03T13:58:50.2365131Z From https://github.com/XKHoshizora/specmetry
+2026-12-03T13:58:50.2366375Z  * [new ref]         ee7e99b5e8a0a43ef2350cc103315f76bb28f2ee -> pull/61/merge
+2026-12-03T13:58:50.2368859Z ##[endgroup]
+2026-12-03T13:58:50.2369518Z ##[group]Determining the checkout info
+2026-12-03T13:58:50.2370144Z ##[endgroup]
+2026-12-03T13:58:50.2374578Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T13:58:50.2485224Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T13:58:50.2512031Z ##[group]Checking out the ref
+2026-12-03T13:58:50.2515191Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/61/merge
+2026-12-03T13:58:50.3664366Z Note: switching to 'refs/remotes/pull/61/merge'.
+2026-12-03T13:58:50.3664763Z 
+2026-12-03T13:58:50.3665033Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T13:58:50.3665694Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T13:58:50.3666149Z state without impacting any branches by switching back to a branch.
+2026-12-03T13:58:50.3666621Z 
+2026-12-03T13:58:50.3666940Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T13:58:50.3667562Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T13:58:50.3667920Z 
+2026-12-03T13:58:50.3668099Z   git switch -c <new-branch-name>
+2026-12-03T13:58:50.3668349Z 
+2026-12-03T13:58:50.3668511Z Or undo this operation with:
+2026-12-03T13:58:50.3668746Z 
+2026-12-03T13:58:50.3668893Z   git switch -
+2026-12-03T13:58:50.3669117Z 
+2026-12-03T13:58:50.3669464Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T13:58:50.3669865Z 
+2026-12-03T13:58:50.3670304Z HEAD is now at ee7e99b Merge a6d20af09150810bca2d9052e3462e13af6714bd into afaa7ca0fe893f6dda0388b6f34a3a381d0fcdcb
+2026-12-03T13:58:50.3678418Z ##[endgroup]
+2026-12-03T13:58:50.3721491Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T13:58:50.3813227Z ee7e99b5e8a0a43ef2350cc103315f76bb28f2ee
+2026-12-03T13:58:50.4011421Z ##[group]Run actions/setup-go@v7.0.0
+2026-12-03T13:58:50.4011737Z with:
+2026-12-03T13:58:50.4011959Z   go-version-file: go.mod
+2026-12-03T13:58:50.4012212Z   check-latest: false
+2026-12-03T13:58:50.4014531Z   token: ***
+2026-12-03T13:58:50.4014754Z   cache: true
+2026-12-03T13:58:50.4014967Z ##[endgroup]
+2026-12-03T13:58:50.4980129Z Setup go version spec 1.27
+2026-12-03T13:58:50.5017597Z Found in cache @ /opt/hostedtoolcache/go/1.27.4/x64
+2026-12-03T13:58:50.5018215Z Added go to the path
+2026-12-03T13:58:50.5020172Z Successfully set up Go version 1.27
+2026-12-03T13:58:50.5519322Z [command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOMODCACHE
+2026-12-03T13:58:50.5547400Z [command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOCACHE
+2026-12-03T13:58:50.5570891Z /home/runner/go/pkg/mod
+2026-12-03T13:58:50.5587835Z /home/runner/.cache/go-build
+2026-12-03T13:58:50.6681852Z Cache hit for: setup-go-Linux-x64-ubuntu26-go-1.27.4-d500be2fdb7c6644956368c3ebb260dbfbaddca601a062d7947310e1fd544c2b
+2026-12-03T13:58:51.7574323Z Received 251658240 of 272282026 (92.4%), 239.5 MBs/sec
+2026-12-03T13:58:51.9556210Z Received 272282026 of 272282026 (100.0%), 215.7 MBs/sec
+2026-12-03T13:58:51.9556966Z Cache Size: ~260 MB (272282026 B)
+2026-12-03T13:58:51.9582351Z [command]/usr/bin/tar -xf /home/runner/work/_temp/db4c990f-c931-49dc-a109-c3cce63becff/cache.tzst -P -C /home/runner/work/specmetry/specmetry --use-compress-program unzstd
+2026-12-03T13:58:53.2497233Z Cache restored successfully
+2026-12-03T13:58:53.2606338Z Cache restored from key: setup-go-Linux-x64-ubuntu26-go-1.27.4-d500be2fdb7c6644956368c3ebb260dbfbaddca601a062d7947310e1fd544c2b
+2026-12-03T13:58:53.2626430Z go version go1.27.4 linux/amd64
+2026-12-03T13:58:53.2626614Z 
+2026-12-03T13:58:53.2626923Z ##[group]go env
+2026-12-03T13:58:53.2823673Z AR='ar'
+2026-12-03T13:58:53.2823978Z CC='gcc'
+2026-12-03T13:58:53.2824271Z CGO_CFLAGS='-O2 -g'
+2026-12-03T13:58:53.2824577Z CGO_CPPFLAGS=''
+2026-12-03T13:58:53.2824861Z CGO_CXXFLAGS='-O2 -g'
+2026-12-03T13:58:53.2825189Z CGO_ENABLED='1'
+2026-12-03T13:58:53.2825741Z CGO_FFLAGS='-O2 -g'
+2026-12-03T13:58:53.2826023Z CGO_LDFLAGS='-O2 -g'
+2026-12-03T13:58:53.2826296Z CXX='g++'
+2026-12-03T13:58:53.2826541Z GCCGO='gccgo'
+2026-12-03T13:58:53.2826727Z GO111MODULE=''
+2026-12-03T13:58:53.2826914Z GOAMD64='v1'
+2026-12-03T13:58:53.2827089Z GOARCH='amd64'
+2026-12-03T13:58:53.2827264Z GOAUTH='netrc'
+2026-12-03T13:58:53.2827447Z GOBIN='/home/runner/go/bin'
+2026-12-03T13:58:53.2827688Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-03T13:58:53.2827933Z GOCACHEPROG=''
+2026-12-03T13:58:53.2828139Z GODEBUG=''
+2026-12-03T13:58:53.2828343Z GOENV='/home/runner/.config/go/env'
+2026-12-03T13:58:53.2828558Z GOEXE=''
+2026-12-03T13:58:53.2828735Z GOEXPERIMENT=''
+2026-12-03T13:58:53.2828993Z GOFIPS140='off'
+2026-12-03T13:58:53.2829163Z GOFLAGS=''
+2026-12-03T13:58:53.2829709Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3250394316=/tmp/go-build -gno-record-gcc-switches'
+2026-12-03T13:58:53.2830260Z GOHOSTARCH='amd64'
+2026-12-03T13:58:53.2830454Z GOHOSTOS='linux'
+2026-12-03T13:58:53.2830632Z GOINSECURE=''
+2026-12-03T13:58:53.2830855Z GOMOD='/home/runner/work/specmetry/specmetry/go.mod'
+2026-12-03T13:58:53.2831149Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-03T13:58:53.2831375Z GONOPROXY=''
+2026-12-03T13:58:53.2831546Z GONOSUMDB=''
+2026-12-03T13:58:53.2831707Z GOOS='linux'
+2026-12-03T13:58:53.2831879Z GOPACKAGESDRIVER=''
+2026-12-03T13:58:53.2832079Z GOPATH='/home/runner/go'
+2026-12-03T13:58:53.2832276Z GOPRIVATE=''
+2026-12-03T13:58:53.2832511Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-03T13:58:53.2832956Z GOROOT='/opt/hostedtoolcache/go/1.27.4/x64'
+2026-12-03T13:58:53.2833230Z GOSUMDB='sum.golang.org'
+2026-12-03T13:58:53.2833431Z GOTELEMETRY='local'
+2026-12-03T13:58:53.2833655Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-03T13:58:53.2833904Z GOTMPDIR=''
+2026-12-03T13:58:53.2834083Z GOTOOLCHAIN='local'
+2026-12-03T13:58:53.2834542Z GOTOOLDIR='/opt/hostedtoolcache/go/1.27.4/x64/pkg/tool/linux_amd64'
+2026-12-03T13:58:53.2834842Z GOVCS=''
+2026-12-03T13:58:53.2835012Z GOVERSION='go1.27.4'
+2026-12-03T13:58:53.2835202Z GOWORK=''
+2026-12-03T13:58:53.2835383Z PKG_CONFIG='pkg-config'
+2026-12-03T13:58:53.2835504Z 
+2026-12-03T13:58:53.2835894Z ##[endgroup]
+2026-12-03T13:58:53.3075333Z ##[group]Run go mod tidy -diff
+2026-12-03T13:58:53.3075649Z [36;1mgo mod tidy -diff[0m
+2026-12-03T13:58:53.3113043Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:58:53.3113353Z env:
+2026-12-03T13:58:53.3113535Z   GOTOOLCHAIN: local
+2026-12-03T13:58:53.3113734Z ##[endgroup]
+2026-12-03T13:58:53.3893592Z ##[group]Run go vet -tags nowebui ./...
+2026-12-03T13:58:53.3893977Z [36;1mgo vet -tags nowebui ./...[0m
+2026-12-03T13:58:53.3923762Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:58:53.3924090Z env:
+2026-12-03T13:58:53.3924338Z   GOTOOLCHAIN: local
+2026-12-03T13:58:53.3924609Z ##[endgroup]
+2026-12-03T13:58:54.2108602Z ##[group]Run if grep -rnE '\]\(([A-Za-z]:[/\]|/(Users|home)/)' --include='*.md' --exclude-dir=node_modules .; then
+2026-12-03T13:58:54.2109210Z [36;1mif grep -rnE '\]\(([A-Za-z]:[/\]|/(Users|home)/)' --include='*.md' --exclude-dir=node_modules .; then[0m
+2026-12-03T13:58:54.2109671Z [36;1m  echo 'Markdown links must not point to local absolute paths'[0m
+2026-12-03T13:58:54.2109971Z [36;1m  exit 1[0m
+2026-12-03T13:58:54.2110149Z [36;1mfi[0m
+2026-12-03T13:58:54.2138654Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:58:54.2138875Z env:
+2026-12-03T13:58:54.2139051Z   GOTOOLCHAIN: local
+2026-12-03T13:58:54.2139243Z ##[endgroup]
+2026-12-03T13:58:54.2334807Z ##[group]Run golangci/golangci-lint-action@v9.3.0
+2026-12-03T13:58:54.2335076Z with:
+2026-12-03T13:58:54.2335247Z   version: v2.14.0
+2026-12-03T13:58:54.2335439Z   install-mode: binary
+2026-12-03T13:58:54.2335627Z   install-only: false
+2026-12-03T13:58:54.2337749Z   github-token: ***
+2026-12-03T13:58:54.2337943Z   verify: true
+2026-12-03T13:58:54.2338131Z   only-new-issues: false
+2026-12-03T13:58:54.2338339Z   skip-cache: false
+2026-12-03T13:58:54.2338525Z   skip-save-cache: false
+2026-12-03T13:58:54.2338887Z   cache-invalidation-interval: 7
+2026-12-03T13:58:54.2339112Z   problem-matchers: false
+2026-12-03T13:58:54.2339305Z env:
+2026-12-03T13:58:54.2339469Z   GOTOOLCHAIN: local
+2026-12-03T13:58:54.2339664Z ##[endgroup]
+2026-12-03T13:58:54.3508558Z ##[group]Restore cache
+2026-12-03T13:58:54.3511570Z Checking for go.mod: go.mod
+2026-12-03T13:58:54.4595410Z Cache hit for: golangci-lint.cache-Linux-2970-8c6f56844e85855326a8e764abc848e0ca2c8ab2
+2026-12-03T13:58:54.6409022Z Received 338010 of 338010 (100.0%), 3.4 MBs/sec
+2026-12-03T13:58:54.6409518Z Cache Size: ~0 MB (338010 B)
+2026-12-03T13:58:54.6432434Z [command]/usr/bin/tar -xf /home/runner/work/_temp/58f63ae4-a798-4aae-b7d2-ff8e03265ae8/cache.tzst -P -C /home/runner/work/specmetry/specmetry --use-compress-program unzstd
+2026-12-03T13:58:54.7119678Z Cache restored successfully
+2026-12-03T13:58:54.7124606Z Restored cache for golangci-lint from key 'golangci-lint.cache-Linux-2970-8c6f56844e85855326a8e764abc848e0ca2c8ab2' in 362ms
+2026-12-03T13:58:54.7125950Z ##[endgroup]
+2026-12-03T13:58:54.7126427Z ##[group]Install
+2026-12-03T13:58:54.7127278Z Finding needed golangci-lint version...
+2026-12-03T13:58:54.7130095Z Installation mode: binary
+2026-12-03T13:58:54.7130992Z Installing golangci-lint binary v2.14.0...
+2026-12-03T13:58:54.7132086Z Downloading binary https://github.com/golangci/golangci-lint/releases/download/v2.14.0/golangci-lint-2.14.0-linux-amd64.tar.gz ...
+2026-12-03T13:58:54.9676303Z [command]/usr/bin/tar xz --overwrite --warning=no-unknown-keyword --overwrite -C /home/runner -f /home/runner/work/_temp/437d21ad-b8eb-410d-95bd-6f3632890332
+2026-12-03T13:58:55.1116531Z Installed golangci-lint into /home/runner/golangci-lint-2.14.0-linux-amd64/golangci-lint in 398ms
+2026-12-03T13:58:55.1122001Z ##[endgroup]
+2026-12-03T13:58:55.1124759Z ##[group]run golangci-lint
+2026-12-03T13:58:55.1128300Z Running [/home/runner/golangci-lint-2.14.0-linux-amd64/golangci-lint config path] in [/home/runner/work/specmetry/specmetry] ...
+2026-12-03T13:58:55.1843128Z Running [/home/runner/golangci-lint-2.14.0-linux-amd64/golangci-lint config verify] in [/home/runner/work/specmetry/specmetry] ...
+2026-12-03T13:58:55.2611313Z Running [/home/runner/golangci-lint-2.14.0-linux-amd64/golangci-lint run] in [/home/runner/work/specmetry/specmetry] ...
+2026-12-03T13:58:57.5372342Z 0 issues.
+2026-12-03T13:58:57.5372501Z 
+2026-12-03T13:58:57.5372622Z golangci-lint found no issues
+2026-12-03T13:58:57.5373063Z Ran golangci-lint in 2277ms
+2026-12-03T13:58:57.5373585Z ##[endgroup]
+2026-12-03T13:58:57.5557315Z Post job cleanup.
+2026-12-03T13:58:57.6807700Z Cache hit occurred on the primary key golangci-lint.cache-Linux-2970-8c6f56844e85855326a8e764abc848e0ca2c8ab2, not saving cache.
+2026-12-03T13:58:57.6918938Z Post job cleanup.
+2026-12-03T13:58:57.7892170Z [command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOMODCACHE
+2026-12-03T13:58:57.7931806Z [command]/opt/hostedtoolcache/go/1.27.4/x64/bin/go env GOCACHE
+2026-12-03T13:58:57.7961404Z /home/runner/go/pkg/mod
+2026-12-03T13:58:57.7991629Z /home/runner/.cache/go-build
+2026-12-03T13:58:57.8000904Z Cache hit occurred on the primary key setup-go-Linux-x64-ubuntu26-go-1.27.4-d500be2fdb7c6644956368c3ebb260dbfbaddca601a062d7947310e1fd544c2b, not saving cache.
+2026-12-03T13:58:57.8129591Z Post job cleanup.
+2026-12-03T13:58:57.8849910Z [command]/usr/bin/git version
+2026-12-03T13:58:57.8883551Z git version 2.56.1
+2026-12-03T13:58:57.8911240Z Temporarily overriding HOME='/home/runner/work/_temp/9f28d4d7-6847-47d2-b26a-1ed6c81ab286' before making global git config changes
+2026-12-03T13:58:57.8912412Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T13:58:57.8915623Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/specmetry/specmetry
+2026-12-03T13:58:57.8973501Z Removing SSH command configuration
+2026-12-03T13:58:57.8976159Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T13:58:57.8981282Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T13:58:57.9214341Z Removing HTTP extra header
+2026-12-03T13:58:57.9217829Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T13:58:57.9246806Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T13:58:57.9470514Z Removing includeIf entries pointing to credentials config files
+2026-12-03T13:58:57.9475670Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T13:58:57.9497178Z includeif.gitdir:/home/runner/work/specmetry/specmetry/.git.path
+2026-12-03T13:58:57.9498074Z includeif.gitdir:/home/runner/work/specmetry/specmetry/.git/worktrees/*.path
+2026-12-03T13:58:57.9498867Z includeif.gitdir:/github/workspace/.git.path
+2026-12-03T13:58:57.9499599Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T13:58:57.9504151Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/specmetry/specmetry/.git.path
+2026-12-03T13:58:57.9523863Z /home/runner/work/_temp/git-credentials-9bea90c9-73c5-4fcb-9395-77015429178e.config
+2026-12-03T13:58:57.9531713Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/specmetry/specmetry/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-9bea90c9\-73c5\-4fcb\-9395\-77015429178e\.config
+2026-12-03T13:58:57.9561861Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/specmetry/specmetry/.git/worktrees/*.path
+2026-12-03T13:58:57.9583310Z /home/runner/work/_temp/git-credentials-9bea90c9-73c5-4fcb-9395-77015429178e.config
+2026-12-03T13:58:57.9588924Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/specmetry/specmetry/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-9bea90c9\-73c5\-4fcb\-9395\-77015429178e\.config
+2026-12-03T13:58:57.9616363Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-03T13:58:57.9635332Z /github/runner_temp/git-credentials-9bea90c9-73c5-4fcb-9395-77015429178e.config
+2026-12-03T13:58:57.9640455Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-9bea90c9\-73c5\-4fcb\-9395\-77015429178e\.config
+2026-12-03T13:58:57.9667531Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T13:58:57.9686035Z /github/runner_temp/git-credentials-9bea90c9-73c5-4fcb-9395-77015429178e.config
+2026-12-03T13:58:57.9691307Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-9bea90c9\-73c5\-4fcb\-9395\-77015429178e\.config
+2026-12-03T13:58:57.9719095Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T13:58:57.9941104Z Removing credentials config '/home/runner/work/_temp/git-credentials-9bea90c9-73c5-4fcb-9395-77015429178e.config'
+2026-12-03T13:58:58.0070538Z Cleaning up orphan processes

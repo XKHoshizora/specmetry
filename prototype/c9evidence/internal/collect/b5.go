@@ -151,6 +151,18 @@ func (res *Result) b5(o Options, mods map[string]*modInfo) {
 		RelDir:     map[*cond.Pkg]string{},
 		Exceptions: o.Exceptions,
 		Admit:      o.Budget.AdmitUnit,
+		// This configuration's package table and GOROOT, for step 5's
+		// mapped imports (B-159-1).
+		Table:  map[string]cond.Listed{},
+		GOROOT: res.Env["GOROOT"],
+	}
+	for i := range res.Packages {
+		p := &res.Packages[i]
+		if _, dup := in.Table[p.ImportPath]; dup {
+			in.Table[p.ImportPath] = cond.Listed{Duplicate: true}
+			continue
+		}
+		in.Table[p.ImportPath] = cond.Listed{Standard: p.Standard, HasModule: p.Module != nil, Dir: p.Dir}
 	}
 	dirs, walkFails := cond.RepoDirs(o.FS, o.R, o.SkipDirs)
 	for _, f := range walkFails {
@@ -190,10 +202,13 @@ func (res *Result) b5(o Options, mods map[string]*modInfo) {
 		if p.Module != nil {
 			tp.HasModule, tp.ModulePath, tp.ModuleVersion, tp.GoVersion = true, p.Module.Path, p.Module.Version, p.Module.GoVersion
 		}
+		// The importer's own resolution in this configuration (B-159-1).
+		resolution := &cond.Resolution{Imports: p.Imports, ImportMap: p.ImportMap}
 		switch {
 		case p.Standard:
 			tp.Kind = cond.Std
-			in.Packages = append(in.Packages, &cond.Pkg{ImportPath: ip, Dir: p.Dir, Kind: cond.Std, Src: cond.PlainSource{P: an.Std, Dir: p.Dir, RelDir: ip}})
+			in.Packages = append(in.Packages, &cond.Pkg{ImportPath: ip, Dir: p.Dir, Kind: cond.Std, Src: cond.PlainSource{P: an.Std, Dir: p.Dir, RelDir: ip},
+				Resolution: resolution})
 		default:
 			tp.Kind = cond.ThirdParty
 			if isXSys(ip) {
@@ -212,7 +227,7 @@ func (res *Result) b5(o Options, mods map[string]*modInfo) {
 				rel = ""
 			}
 			in.Packages = append(in.Packages, &cond.Pkg{ImportPath: ip, Dir: p.Dir, Kind: tp.Kind, Listed: true, GoFiles: p.GoFiles, CgoFiles: p.CgoFiles,
-				Src: cond.ModuleSource{R: reader, M: s, RelDir: rel}})
+				Src: cond.ModuleSource{R: reader, M: s, RelDir: rel}, Resolution: resolution})
 		}
 		tcPkgs = append(tcPkgs, tp)
 	}

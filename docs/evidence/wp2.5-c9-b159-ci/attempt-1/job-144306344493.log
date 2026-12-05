@@ -1,0 +1,283 @@
+﻿2026-12-03T13:58:48.0800561Z Current runner version: '2.338.2'
+2026-12-03T13:58:48.0825380Z ##[group]Runner Image Provisioner
+2026-12-03T13:58:48.0826279Z Hosted Compute Agent
+2026-12-03T13:58:48.0826889Z Version: 20261111.635
+2026-12-03T13:58:48.0828017Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T13:58:48.0828809Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T13:58:48.0829497Z Worker ID: {fdf50cc9-f3b5-47f6-813d-5086387232c7}
+2026-12-03T13:58:48.0830282Z Region: westus3
+2026-12-03T13:58:48.0830875Z Cloud: Azure
+2026-12-03T13:58:48.0831504Z ##[endgroup]
+2026-12-03T13:58:48.0833080Z ##[group]Operating System
+2026-12-03T13:58:48.0833719Z Ubuntu
+2026-12-03T13:58:48.0834357Z 26.04.1
+2026-12-03T13:58:48.0834885Z LTS
+2026-12-03T13:58:48.0835459Z ##[endgroup]
+2026-12-03T13:58:48.0836088Z ##[group]Runner Image
+2026-12-03T13:58:48.0836707Z Image: ubuntu-26.04
+2026-12-03T13:58:48.0837543Z Version: 20261129.15.1
+2026-12-03T13:58:48.0838797Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T13:58:48.0840468Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T13:58:48.0841459Z ##[endgroup]
+2026-12-03T13:58:48.0842652Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T13:58:48.0844519Z Contents: read
+2026-12-03T13:58:48.0845321Z Metadata: read
+2026-12-03T13:58:48.0845901Z ##[endgroup]
+2026-12-03T13:58:48.0848289Z Secret source: Actions
+2026-12-03T13:58:48.0849281Z Cache mode: write
+2026-12-03T13:58:48.0849984Z Prepare workflow directory
+2026-12-03T13:58:48.1260856Z Prepare all required actions
+2026-12-03T13:58:48.1328719Z Getting action download info
+2026-12-03T13:58:48.5439248Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-03T13:58:48.6332748Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-03T13:58:48.6948160Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-03T13:58:48.8576244Z Complete job name: Web
+2026-12-03T13:58:48.9500286Z ##[group]Run actions/checkout@v7.0.1
+2026-12-03T13:58:48.9501312Z with:
+2026-12-03T13:58:48.9501814Z   repository: XKHoshizora/specmetry
+2026-12-03T13:58:48.9505764Z   token: ***
+2026-12-03T13:58:48.9506247Z   ssh-strict: true
+2026-12-03T13:58:48.9506742Z   ssh-user: git
+2026-12-03T13:58:48.9507414Z   persist-credentials: true
+2026-12-03T13:58:48.9507962Z   clean: true
+2026-12-03T13:58:48.9508471Z   sparse-checkout-cone-mode: true
+2026-12-03T13:58:48.9509059Z   fetch-depth: 1
+2026-12-03T13:58:48.9509548Z   fetch-tags: false
+2026-12-03T13:58:48.9510041Z   show-progress: true
+2026-12-03T13:58:48.9510528Z   lfs: false
+2026-12-03T13:58:48.9510985Z   submodules: false
+2026-12-03T13:58:48.9511477Z   set-safe-directory: true
+2026-12-03T13:58:48.9512033Z   allow-unsafe-pr-checkout: false
+2026-12-03T13:58:48.9512889Z ##[endgroup]
+2026-12-03T13:58:49.2256096Z Syncing repository: XKHoshizora/specmetry
+2026-12-03T13:58:49.2259751Z ##[group]Getting Git version info
+2026-12-03T13:58:49.2261399Z Working directory is '/home/runner/work/specmetry/specmetry'
+2026-12-03T13:58:49.2263706Z [command]/usr/bin/git version
+2026-12-03T13:58:49.2269604Z git version 2.56.1
+2026-12-03T13:58:49.2292060Z ##[endgroup]
+2026-12-03T13:58:49.2304179Z Temporarily overriding HOME='/home/runner/work/_temp/1387afe5-097e-4d74-afb3-ca0ec41c3d6a' before making global git config changes
+2026-12-03T13:58:49.2307389Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T13:58:49.2310254Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/specmetry/specmetry
+2026-12-03T13:58:49.2376358Z Deleting the contents of '/home/runner/work/specmetry/specmetry'
+2026-12-03T13:58:49.2380214Z ##[group]Determining repository object format
+2026-12-03T13:58:49.2382618Z ##[endgroup]
+2026-12-03T13:58:49.2384116Z ##[group]Initializing the repository
+2026-12-03T13:58:49.2387330Z [command]/usr/bin/git init /home/runner/work/specmetry/specmetry
+2026-12-03T13:58:49.2484955Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T13:58:49.2486263Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T13:58:49.2488045Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T13:58:49.2488981Z hint: call:
+2026-12-03T13:58:49.2489571Z hint:
+2026-12-03T13:58:49.2490480Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T13:58:49.2491260Z hint:
+2026-12-03T13:58:49.2491976Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T13:58:49.2493337Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T13:58:49.2494264Z hint:
+2026-12-03T13:58:49.2494812Z hint: 	git branch -m <name>
+2026-12-03T13:58:49.2495618Z hint:
+2026-12-03T13:58:49.2497180Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T13:58:49.2499327Z Initialized empty Git repository in /home/runner/work/specmetry/specmetry/.git/
+2026-12-03T13:58:49.2509344Z [command]/usr/bin/git remote add origin https://github.com/XKHoshizora/specmetry
+2026-12-03T13:58:49.2563043Z ##[endgroup]
+2026-12-03T13:58:49.2564595Z ##[group]Disabling automatic garbage collection
+2026-12-03T13:58:49.2566617Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T13:58:49.2601872Z ##[endgroup]
+2026-12-03T13:58:49.2603017Z ##[group]Setting up auth
+2026-12-03T13:58:49.2603637Z Removing SSH command configuration
+2026-12-03T13:58:49.2608570Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T13:58:49.2644307Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T13:58:49.3055357Z Removing HTTP extra header
+2026-12-03T13:58:49.3062580Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T13:58:49.3098453Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T13:58:49.3390765Z Removing includeIf entries pointing to credentials config files
+2026-12-03T13:58:49.3396172Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T13:58:49.3431475Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T13:58:49.3711431Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-26251679-2ee6-4253-bafb-76f3feaca5d1.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T13:58:49.3751205Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/specmetry/specmetry/.git.path /home/runner/work/_temp/git-credentials-26251679-2ee6-4253-bafb-76f3feaca5d1.config
+2026-12-03T13:58:49.3784160Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/specmetry/specmetry/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-26251679-2ee6-4253-bafb-76f3feaca5d1.config
+2026-12-03T13:58:49.3821402Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-26251679-2ee6-4253-bafb-76f3feaca5d1.config
+2026-12-03T13:58:49.3855030Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-26251679-2ee6-4253-bafb-76f3feaca5d1.config
+2026-12-03T13:58:49.3885591Z ##[endgroup]
+2026-12-03T13:58:49.3886432Z ##[group]Fetching the repository
+2026-12-03T13:58:49.3891955Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ee7e99b5e8a0a43ef2350cc103315f76bb28f2ee:refs/remotes/pull/61/merge
+2026-12-03T13:58:51.1950503Z From https://github.com/XKHoshizora/specmetry
+2026-12-03T13:58:51.1953506Z  * [new ref]         ee7e99b5e8a0a43ef2350cc103315f76bb28f2ee -> pull/61/merge
+2026-12-03T13:58:51.1958790Z ##[endgroup]
+2026-12-03T13:58:51.1960816Z ##[group]Determining the checkout info
+2026-12-03T13:58:51.1962947Z ##[endgroup]
+2026-12-03T13:58:51.1964488Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T13:58:51.2022335Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T13:58:51.2060746Z ##[group]Checking out the ref
+2026-12-03T13:58:51.2063858Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/61/merge
+2026-12-03T13:58:51.3482058Z Note: switching to 'refs/remotes/pull/61/merge'.
+2026-12-03T13:58:51.3483943Z 
+2026-12-03T13:58:51.3485415Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T13:58:51.3489587Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T13:58:51.3492810Z state without impacting any branches by switching back to a branch.
+2026-12-03T13:58:51.3494725Z 
+2026-12-03T13:58:51.3496107Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T13:58:51.3499168Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T13:58:51.3500249Z 
+2026-12-03T13:58:51.3500659Z   git switch -c <new-branch-name>
+2026-12-03T13:58:51.3501379Z 
+2026-12-03T13:58:51.3501932Z Or undo this operation with:
+2026-12-03T13:58:51.3502698Z 
+2026-12-03T13:58:51.3503199Z   git switch -
+2026-12-03T13:58:51.3504317Z 
+2026-12-03T13:58:51.3505908Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T13:58:51.3507713Z 
+2026-12-03T13:58:51.3509822Z HEAD is now at ee7e99b Merge a6d20af09150810bca2d9052e3462e13af6714bd into afaa7ca0fe893f6dda0388b6f34a3a381d0fcdcb
+2026-12-03T13:58:51.3514935Z ##[endgroup]
+2026-12-03T13:58:51.3560015Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T13:58:51.3590523Z ee7e99b5e8a0a43ef2350cc103315f76bb28f2ee
+2026-12-03T13:58:51.4195320Z ##[group]Run actions/setup-node@v7.1.0
+2026-12-03T13:58:51.4197183Z with:
+2026-12-03T13:58:51.4198394Z   node-version: 24
+2026-12-03T13:58:51.4199680Z   cache: npm
+2026-12-03T13:58:51.4201111Z   cache-dependency-path: web/package-lock.json
+2026-12-03T13:58:51.4202962Z   check-latest: false
+2026-12-03T13:58:51.4217321Z   token: ***
+2026-12-03T13:58:51.4218677Z   package-manager-cache: true
+2026-12-03T13:58:51.4220208Z ##[endgroup]
+2026-12-03T13:58:51.5601296Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-03T13:58:52.9246037Z ##[group]Environment details
+2026-12-03T13:58:56.4080610Z node: v24.22.3
+2026-12-03T13:58:56.4081028Z npm: 11.19.1
+2026-12-03T13:58:56.4081404Z yarn: 1.22.22
+2026-12-03T13:58:56.4082146Z ##[endgroup]
+2026-12-03T13:58:56.4099899Z [command]/opt/hostedtoolcache/node/24.22.3/x64/bin/npm config get cache
+2026-12-03T13:58:56.8117348Z /home/runner/.npm
+2026-12-03T13:58:57.0402778Z Cache hit for: node-cache-Linux-x64-npm-0b7c3144ad56aeeed6b1f7274ffd70141308e0c4d269b1b03c966c3bdcd46fa2
+2026-12-03T13:58:58.2678518Z Received 39867067 of 48255675 (82.6%), 38.0 MBs/sec
+2026-12-03T13:58:58.2913890Z Received 48255675 of 48255675 (100.0%), 44.9 MBs/sec
+2026-12-03T13:58:58.2915100Z Cache Size: ~46 MB (48255675 B)
+2026-12-03T13:58:58.2959104Z [command]/usr/bin/tar -xf /home/runner/work/_temp/426c775e-1169-49d5-b649-ce90befef27d/cache.tzst -P -C /home/runner/work/specmetry/specmetry --use-compress-program unzstd
+2026-12-03T13:58:58.5069331Z Cache restored successfully
+2026-12-03T13:58:58.5110436Z Cache restored from key: node-cache-Linux-x64-npm-0b7c3144ad56aeeed6b1f7274ffd70141308e0c4d269b1b03c966c3bdcd46fa2
+2026-12-03T13:58:58.5317760Z ##[group]Run npm ci
+2026-12-03T13:58:58.5318093Z [36;1mnpm ci[0m
+2026-12-03T13:58:58.5469654Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:58:58.5469967Z ##[endgroup]
+2026-12-03T13:59:52.7534202Z 
+2026-12-03T13:59:52.7544582Z added 233 packages, and audited 234 packages in 54s
+2026-12-03T13:59:52.7545148Z 
+2026-12-03T13:59:52.7545517Z 56 packages are looking for funding
+2026-12-03T13:59:52.7546614Z   run `npm fund` for details
+2026-12-03T13:59:52.9381518Z 
+2026-12-03T13:59:52.9383016Z 11 vulnerabilities (9 moderate, 1 high, 1 critical)
+2026-12-03T13:59:52.9383483Z 
+2026-12-03T13:59:52.9383892Z To address issues that do not require attention, run:
+2026-12-03T13:59:52.9384396Z   npm audit fix
+2026-12-03T13:59:52.9384568Z 
+2026-12-03T13:59:52.9384726Z To address all issues, run:
+2026-12-03T13:59:52.9385082Z   npm audit fix --force
+2026-12-03T13:59:52.9385276Z 
+2026-12-03T13:59:52.9385444Z Run `npm audit` for details.
+2026-12-03T13:59:53.0416696Z ##[group]Run npm run check
+2026-12-03T13:59:53.0417265Z [36;1mnpm run check[0m
+2026-12-03T13:59:53.0462485Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:59:53.0462784Z ##[endgroup]
+2026-12-03T13:59:53.1482415Z 
+2026-12-03T13:59:53.1482940Z > specmetry-web@0.0.0 check
+2026-12-03T13:59:53.1483899Z > npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build
+2026-12-03T13:59:53.1484375Z 
+2026-12-03T13:59:53.2542706Z 
+2026-12-03T13:59:53.2543552Z > specmetry-web@0.0.0 format:check
+2026-12-03T13:59:53.2544252Z > prettier --check .
+2026-12-03T13:59:53.2544740Z 
+2026-12-03T13:59:53.3504053Z Checking formatting...
+2026-12-03T13:59:53.5878989Z All matched files use Prettier code style!
+2026-12-03T13:59:53.7034214Z 
+2026-12-03T13:59:53.7034882Z > specmetry-web@0.0.0 lint
+2026-12-03T13:59:53.7035509Z > eslint .
+2026-12-03T13:59:53.7035788Z 
+2026-12-03T13:59:55.3109464Z 
+2026-12-03T13:59:55.3110216Z > specmetry-web@0.0.0 typecheck
+2026-12-03T13:59:55.3111069Z > tsc -b
+2026-12-03T13:59:55.3111301Z 
+2026-12-03T13:59:56.8351363Z 
+2026-12-03T13:59:56.8352038Z > specmetry-web@0.0.0 test
+2026-12-03T13:59:56.8352442Z > vitest run
+2026-12-03T13:59:56.8352611Z 
+2026-12-03T13:59:57.1257872Z 
+2026-12-03T13:59:57.1262540Z [1m[30m[46m RUN [49m[39m[22m [36mv5.0.4 [39m[90m/home/runner/work/specmetry/specmetry/web[39m
+2026-12-03T13:59:57.1263277Z 
+2026-12-03T13:59:58.0727339Z  [32m✓[39m src/App.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 132[2mms[22m[39m
+2026-12-03T13:59:58.0810832Z 
+2026-12-03T13:59:58.0815775Z [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+2026-12-03T13:59:58.0817094Z [2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+2026-12-03T13:59:58.0818109Z [2m   Start at [22m 13:59:57
+2026-12-03T13:59:58.0821849Z [2m   Duration [22m 948ms[2m (environment 68%, tests 16%, setup 11%, transform 4%, worker 1%, import 1%)[22m
+2026-12-03T13:59:58.0841140Z 
+2026-12-03T13:59:58.2095185Z 
+2026-12-03T13:59:58.2095850Z > specmetry-web@0.0.0 build
+2026-12-03T13:59:58.2096337Z > tsc -b && vite build
+2026-12-03T13:59:58.2096548Z 
+2026-12-03T13:59:59.7711367Z [36mvite v8.3.4 [32mbuilding client environment for production...[36m[39m
+2026-12-03T13:59:59.7813984Z transforming...
+2026-12-03T13:59:59.8354758Z ✓ 16 modules transformed.
+2026-12-03T13:59:59.8526161Z rendering chunks...
+2026-12-03T13:59:59.8840087Z computing gzip size...
+2026-12-03T13:59:59.8880387Z dist/index.html                   0.39 kB │ gzip:  0.26 kB
+2026-12-03T13:59:59.8881006Z dist/assets/index-BcmcYpyO.css    0.29 kB │ gzip:  0.19 kB
+2026-12-03T13:59:59.8881545Z dist/assets/index-BfXnTkbK.js   219.73 kB │ gzip: 68.69 kB
+2026-12-03T13:59:59.8881793Z 
+2026-12-03T13:59:59.8884720Z [32m✓ built in 116ms[39m
+2026-12-03T13:59:59.9230348Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-12-03T13:59:59.9230682Z with:
+2026-12-03T13:59:59.9230885Z   name: web-dist
+2026-12-03T13:59:59.9231103Z   path: web/dist
+2026-12-03T13:59:59.9231326Z   if-no-files-found: error
+2026-12-03T13:59:59.9231572Z   retention-days: 7
+2026-12-03T13:59:59.9231796Z   compression-level: 6
+2026-12-03T13:59:59.9232030Z   overwrite: false
+2026-12-03T13:59:59.9232259Z   include-hidden-files: false
+2026-12-03T13:59:59.9232513Z   archive: true
+2026-12-03T13:59:59.9232726Z ##[endgroup]
+2026-12-03T14:00:00.0747640Z With the provided path, there will be 3 files uploaded
+2026-12-03T14:00:00.0752277Z Artifact name is valid!
+2026-12-03T14:00:00.0753192Z Root directory input is valid!
+2026-12-03T14:00:00.4238691Z Uploading artifact: web-dist.zip
+2026-12-03T14:00:00.4276646Z Beginning upload of artifact content to blob storage
+2026-12-03T14:00:00.7809227Z Uploaded bytes 68767
+2026-12-03T14:00:00.8388617Z Finished uploading artifact content to blob storage!
+2026-12-03T14:00:00.8390385Z SHA256 digest of uploaded artifact is 5b4cf3df947ffccc53ee18d9752e3a93d2af7ff6623c424a5c889cc2374c2c69
+2026-12-03T14:00:00.8392880Z Finalizing artifact upload
+2026-12-03T14:00:01.3977913Z Artifact web-dist successfully finalized. Artifact ID 15729337229
+2026-12-03T14:00:01.3979963Z Artifact web-dist has been successfully uploaded! Final size is 68767 bytes. Artifact ID is 15729337229
+2026-12-03T14:00:01.3984089Z Artifact download URL: https://github.com/XKHoshizora/specmetry/actions/runs/47121469533/artifacts/15729337229
+2026-12-03T14:00:01.4201946Z Post job cleanup.
+2026-12-03T14:00:01.5375037Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-0b7c3144ad56aeeed6b1f7274ffd70141308e0c4d269b1b03c966c3bdcd46fa2, not saving cache.
+2026-12-03T14:00:01.5526009Z Post job cleanup.
+2026-12-03T14:00:01.6432372Z [command]/usr/bin/git version
+2026-12-03T14:00:01.6474597Z git version 2.56.1
+2026-12-03T14:00:01.6513712Z Temporarily overriding HOME='/home/runner/work/_temp/1758b535-9af9-4379-91f1-f80f5630f2a7' before making global git config changes
+2026-12-03T14:00:01.6515822Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T14:00:01.6519954Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/specmetry/specmetry
+2026-12-03T14:00:01.6555956Z Removing SSH command configuration
+2026-12-03T14:00:01.6562479Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T14:00:01.6601005Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T14:00:01.6887873Z Removing HTTP extra header
+2026-12-03T14:00:01.6894892Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T14:00:01.6935423Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T14:00:01.7217862Z Removing includeIf entries pointing to credentials config files
+2026-12-03T14:00:01.7224635Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T14:00:01.7257260Z includeif.gitdir:/home/runner/work/specmetry/specmetry/.git.path
+2026-12-03T14:00:01.7258697Z includeif.gitdir:/home/runner/work/specmetry/specmetry/.git/worktrees/*.path
+2026-12-03T14:00:01.7260031Z includeif.gitdir:/github/workspace/.git.path
+2026-12-03T14:00:01.7261112Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T14:00:01.7265814Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/specmetry/specmetry/.git.path
+2026-12-03T14:00:01.7292326Z /home/runner/work/_temp/git-credentials-26251679-2ee6-4253-bafb-76f3feaca5d1.config
+2026-12-03T14:00:01.7303740Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/specmetry/specmetry/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-26251679\-2ee6\-4253\-bafb\-76f3feaca5d1\.config
+2026-12-03T14:00:01.7353482Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/specmetry/specmetry/.git/worktrees/*.path
+2026-12-03T14:00:01.7379329Z /home/runner/work/_temp/git-credentials-26251679-2ee6-4253-bafb-76f3feaca5d1.config
+2026-12-03T14:00:01.7390725Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/specmetry/specmetry/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-26251679\-2ee6\-4253\-bafb\-76f3feaca5d1\.config
+2026-12-03T14:00:01.7430532Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-03T14:00:01.7456310Z /github/runner_temp/git-credentials-26251679-2ee6-4253-bafb-76f3feaca5d1.config
+2026-12-03T14:00:01.7466831Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-26251679\-2ee6\-4253\-bafb\-76f3feaca5d1\.config
+2026-12-03T14:00:01.7507219Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T14:00:01.7533013Z /github/runner_temp/git-credentials-26251679-2ee6-4253-bafb-76f3feaca5d1.config
+2026-12-03T14:00:01.7542156Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-26251679\-2ee6\-4253\-bafb\-76f3feaca5d1\.config
+2026-12-03T14:00:01.7585157Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T14:00:01.7865881Z Removing credentials config '/home/runner/work/_temp/git-credentials-26251679-2ee6-4253-bafb-76f3feaca5d1.config'
+2026-12-03T14:00:01.8017469Z Cleaning up orphan processes

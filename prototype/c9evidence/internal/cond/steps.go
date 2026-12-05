@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"path/filepath"
 	"sort"
 	"strings"
 
@@ -24,6 +25,11 @@ type Input struct {
 	// Admit is asked before each package's classification; false stops
 	// that unit with "budget insufficient".
 	Admit func(unit string) bool
+	// Table is this configuration's package table from the third call, by
+	// ImportPath, and GOROOT is the first call's GOROOT (A1-c judged it):
+	// step 5 checks a mapped import's target against them (B-159-1).
+	Table  map[string]Listed
+	GOROOT string
 }
 
 // Result is the outcome of the five steps.
@@ -208,7 +214,8 @@ func Check(in Input) Result {
 	}
 
 	// Step 5: standard library and x/sys import only standard library,
-	// golang.org/x/sys/... and, with cgo, "C".
+	// golang.org/x/sys/... and, with cgo, "C". An import the importer's own
+	// ImportMap maps is judged by its resolved target (B-159-1).
 	res.Evaluated[5] = true
 	for _, p := range in.Packages {
 		if p.Kind != Std && p.Kind != XSys {
@@ -221,16 +228,91 @@ func Check(in Input) Result {
 		for _, c := range conds[1:] {
 			cl := res.Classes[p][c.Name]
 			for _, n := range append(append([]string(nil), cl.GoFiles...), cl.CgoFiles...) {
+				site := "step 5 " + p.ImportPath + " " + n + " " + c.Name
 				for _, imp := range cl.Imports[n] {
-					ok := IsStd(imp) || imp == "golang.org/x/sys" || strings.HasPrefix(imp, "golang.org/x/sys/") || (imp == "C" && c.CgoEnabled)
-					if !ok {
-						res.Steps[5] = append(res.Steps[5], judge.Real(judge.J3, p.ImportPath, "step 5 "+p.ImportPath+" "+n+" "+c.Name, "import outside standard library and x/sys", imp))
+					for _, pr := range edge5(in, p, imp, c.CgoEnabled) {
+						res.Steps[5] = append(res.Steps[5], judge.Real(judge.J3, p.ImportPath, site, pr.kind, pr.detail))
 					}
 				}
 			}
 		}
 	}
 	return res
+}
+
+// problem is one failed condition of a step-5 edge.
+type problem struct{ kind, detail string }
+
+// edge5 judges one import of a file a standard library or x/sys package
+// compiles under a production variant (tool record §14.2):
+//
+//   - "C" is allowed only with cgo;
+//   - an import whose source path is a key of the importer's own ImportMap
+//     in this configuration is a vendor edge, judged by vendorEdge;
+//   - every other import keeps the original rule on its spelling: standard
+//     library or golang.org/x/sys/....
+//
+// The mapping is the importer's own and this configuration's: it is never
+// taken from another package or configuration. The third call lists the
+// analysis condition; cmd/go resolves a standard library importer's vendored
+// import from the importer, the source path and GOROOT's directories only
+// (go1.27.3 cmd/go/internal/modload/load.go, stdVendor), not from build tags
+// or cgo, so the mapping also judges the same importer's same source path in
+// a production-only file. A source path the ImportMap does not map keeps the
+// original rule, so a production-only vendored import without a mapping
+// still fails.
+func edge5(in Input, p *Pkg, imp string, cgo bool) []problem {
+	if imp == "C" {
+		if cgo {
+			return nil
+		}
+		return []problem{{"import outside standard library and x/sys", imp}}
+	}
+	if p.Resolution != nil {
+		if to, ok := p.Resolution.ImportMap[imp]; ok {
+			return vendorEdge(in, p, imp, to)
+		}
+	}
+	if IsStd(imp) || imp == "golang.org/x/sys" || strings.HasPrefix(imp, "golang.org/x/sys/") {
+		return nil
+	}
+	return []problem{{"import outside standard library and x/sys", imp}}
+}
+
+// vendorEdge checks a mapped import (source path imp, resolved path to):
+// every condition that does not hold is its own failure, and a failed
+// condition does not stop the checks after it (Review 160 B-159-1-R). Only
+// a target that is not listed exactly once ends the checks, since items 5
+// and 6 are about that one target.
+func vendorEdge(in Input, p *Pkg, imp, to string) []problem {
+	d := imp + " -> " + to
+	var out []problem
+	if p.Kind != Std {
+		// cmd/go rewrites only standard library importers' imports, so the
+		// edge cannot hold; the other conditions are still checked.
+		out = append(out, problem{"mapped import of a non-standard importer", d})
+	}
+	if to != "vendor/"+imp {
+		out = append(out, problem{"mapped import is not the standard library vendor path", d})
+	}
+	if !contains(p.Resolution.Imports, to) {
+		out = append(out, problem{"mapped import not in the importer's Imports", d})
+	}
+	t, ok := in.Table[to]
+	switch {
+	case !ok:
+		return append(out, problem{"mapped import target not listed", d})
+	case t.Duplicate:
+		return append(out, problem{"mapped import target listed more than once", d})
+	}
+	if !t.Standard || t.HasModule {
+		out = append(out, problem{"mapped import target is not a standard library package", d})
+	}
+	want := filepath.Join(in.GOROOT, "src", filepath.FromSlash(to))
+	if in.GOROOT == "" || filepath.Clean(t.Dir) != filepath.Clean(want) {
+		out = append(out, problem{"mapped import target directory differs", fmt.Sprintf("%s; Dir %s, want %s", d, t.Dir, want)})
+	}
+	return out
 }
 
 func uniqSorted(s []string) []string {

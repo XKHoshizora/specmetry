@@ -1,0 +1,12 @@
+# command: python -I mapped_edges.py <repo root> (reads the committed ZIPs of run 46941725474, read only)
+# python: 3.14.1
+# HEAD: a36ff747b6062b03ad51528b7d5a76614edc44f9
+# started: 2026-12-03T13:57:51Z
+ubuntu-latest linux/amd64: GOROOT /opt/hostedtoolcache/go/1.27.3/x64; 298 packages; 30 ImportMap entries (golang.org/x/crypto 12, golang.org/x/net 11, golang.org/x/sys 1, golang.org/x/text 6); 0 fail
+ubuntu-latest linux/arm64: GOROOT /opt/hostedtoolcache/go/1.27.3/x64; 297 packages; 29 ImportMap entries (golang.org/x/crypto 12, golang.org/x/net 11, golang.org/x/text 6); 0 fail
+macos-latest darwin/amd64: GOROOT /Users/runner/hostedtoolcache/go/1.27.3/arm64; 323 packages; 30 ImportMap entries (golang.org/x/crypto 12, golang.org/x/net 11, golang.org/x/sys 1, golang.org/x/text 6); 0 fail
+macos-latest darwin/arm64: GOROOT /Users/runner/hostedtoolcache/go/1.27.3/arm64; 322 packages; 29 ImportMap entries (golang.org/x/crypto 12, golang.org/x/net 11, golang.org/x/text 6); 0 fail
+windows-latest windows/amd64: GOROOT D:\hostedtoolcache\windows\go\1.27.3\x64; 308 packages; 30 ImportMap entries (golang.org/x/crypto 12, golang.org/x/net 11, golang.org/x/sys 1, golang.org/x/text 6); 0 fail
+windows-latest windows/arm64: GOROOT D:\hostedtoolcache\windows\go\1.27.3\x64; 307 packages; 29 ImportMap entries (golang.org/x/crypto 12, golang.org/x/net 11, golang.org/x/text 6); 0 fail
+total failing entries: 0
+## exit 0

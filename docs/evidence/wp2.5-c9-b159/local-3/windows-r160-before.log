@@ -1,0 +1,123 @@
+# command: go test -count=1 -v -run 'TestR159|TestR160|TestStep5' ./internal/controls/ ./internal/cond/
+# env: GOTOOLCHAIN=local GOPROXY=off GOWORK=off GOFLAGS=
+# toolchain: go.exe of toolchain@v0.0.1-go1.27.3.windows-amd64 (module cache)
+# toolchain sha256: 83b7ba66215e696414fa49462d0db2da4f4cf15c7bebd42f0b189fa04866999d
+# go version: go version go1.27.3 windows/amd64
+# HEAD: 794fea81cdabc4b311500a4a5155df71f6228e2f
+# tree: 0352d1546927bec47ad6b6e627d61417cb9cdb6d
+# tool module subtree: af6b358db46f143b27a89555bae68f1e490df9fc
+# worktree before: 0 changed paths
+# started: 2026-12-05T16:37:28Z
+=== RUN   TestR159H1H2Healthy
+--- PASS: TestR159H1H2Healthy (0.10s)
+=== RUN   TestR159N1AnotherPackage
+--- PASS: TestR159N1AnotherPackage (0.03s)
+=== RUN   TestR159N2AnotherConfiguration
+--- PASS: TestR159N2AnotherConfiguration (0.05s)
+=== RUN   TestR159N3ThirdPartyTarget
+--- PASS: TestR159N3ThirdPartyTarget (0.02s)
+=== RUN   TestR159N4MissingTarget
+--- PASS: TestR159N4MissingTarget (0.02s)
+=== RUN   TestR159N5TargetIdentity
+--- PASS: TestR159N5TargetIdentity (0.03s)
+=== RUN   TestR159N6RealThirdParty
+--- PASS: TestR159N6RealThirdParty (0.03s)
+=== RUN   TestR160XSysCombined
+    regress160_test.go:62: missing (1):    B5 fail J-3 golang.org/x/sys/c9 mapped import is not the standard library vendor path real @ step 5 golang.org/x/sys/c9 c_cgo.go production-cgo1: golang.org/x/c9fix/w -> example.com/outside
+    regress160_test.go:62: missing (1):    B5 fail J-3 golang.org/x/sys/c9 mapped import not in the importer's Imports real @ step 5 golang.org/x/sys/c9 c_cgo.go production-cgo1: golang.org/x/c9fix/w -> example.com/outside
+    regress160_test.go:62: missing (1):    B5 fail J-3 golang.org/x/sys/c9 mapped import target not listed real @ step 5 golang.org/x/sys/c9 c_cgo.go production-cgo1: golang.org/x/c9fix/w -> example.com/outside
+--- FAIL: TestR160XSysCombined (0.04s)
+=== RUN   TestR160CompareStrict
+--- PASS: TestR160CompareStrict (0.00s)
+FAIL
+FAIL	github.com/XKHoshizora/specmetry/prototype/c9evidence/internal/controls	0.380s
+=== RUN   TestStep5VendorEdges
+=== RUN   TestStep5VendorEdges/healthy
+=== RUN   TestStep5VendorEdges/no_resolution_(before_the_fix)
+=== RUN   TestStep5VendorEdges/ImportMap_without_the_source_path
+=== RUN   TestStep5VendorEdges/item_1:_a_non-standard_importer
+=== RUN   TestStep5VendorEdges/item_2:_not_vendor/_plus_the_source_path
+=== RUN   TestStep5VendorEdges/item_3:_not_in_Imports
+=== RUN   TestStep5VendorEdges/item_4:_not_listed
+=== RUN   TestStep5VendorEdges/item_4:_listed_more_than_once
+=== RUN   TestStep5VendorEdges/item_5:_not_Standard
+=== RUN   TestStep5VendorEdges/item_5:_with_a_Module
+=== RUN   TestStep5VendorEdges/item_6:_another_directory
+=== RUN   TestStep5VendorEdges/item_6:_GOROOT_empty
+=== RUN   TestStep5VendorEdges/items_1_to_4_together
+    step5_test.go:142: step 5:
+        J-3|s|step 5 s a.go production-cgo0|mapped import of a non-standard importer|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo1|mapped import of a non-standard importer|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import of a non-standard importer|golang.org/x/c9/v -> example.com/outside
+        want:
+        J-3|s|step 5 s a.go production-cgo0|mapped import is not the standard library vendor path|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo0|mapped import not in the importer's Imports|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo0|mapped import of a non-standard importer|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo0|mapped import target not listed|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo1|mapped import is not the standard library vendor path|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo1|mapped import not in the importer's Imports|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo1|mapped import of a non-standard importer|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo1|mapped import target not listed|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import is not the standard library vendor path|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import not in the importer's Imports|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import of a non-standard importer|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import target not listed|golang.org/x/c9/v -> example.com/outside
+=== RUN   TestStep5VendorEdges/items_1_and_4:_listed_more_than_once
+    step5_test.go:142: step 5:
+        J-3|s|step 5 s a.go production-cgo0|mapped import of a non-standard importer|golang.org/x/c9/v -> vendor/golang.org/x/c9/v
+        J-3|s|step 5 s a.go production-cgo1|mapped import of a non-standard importer|golang.org/x/c9/v -> vendor/golang.org/x/c9/v
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import of a non-standard importer|golang.org/x/c9/v -> vendor/golang.org/x/c9/v
+        want:
+        J-3|s|step 5 s a.go production-cgo0|mapped import of a non-standard importer|golang.org/x/c9/v -> vendor/golang.org/x/c9/v
+        J-3|s|step 5 s a.go production-cgo0|mapped import target listed more than once|golang.org/x/c9/v -> vendor/golang.org/x/c9/v
+        J-3|s|step 5 s a.go production-cgo1|mapped import of a non-standard importer|golang.org/x/c9/v -> vendor/golang.org/x/c9/v
+        J-3|s|step 5 s a.go production-cgo1|mapped import target listed more than once|golang.org/x/c9/v -> vendor/golang.org/x/c9/v
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import of a non-standard importer|golang.org/x/c9/v -> vendor/golang.org/x/c9/v
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import target listed more than once|golang.org/x/c9/v -> vendor/golang.org/x/c9/v
+=== RUN   TestStep5VendorEdges/items_1_to_6_with_a_unique_target
+    step5_test.go:142: step 5:
+        J-3|s|step 5 s a.go production-cgo0|mapped import of a non-standard importer|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo1|mapped import of a non-standard importer|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import of a non-standard importer|golang.org/x/c9/v -> example.com/outside
+        want:
+        J-3|s|step 5 s a.go production-cgo0|mapped import is not the standard library vendor path|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo0|mapped import not in the importer's Imports|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo0|mapped import of a non-standard importer|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo0|mapped import target directory differs|golang.org/x/c9/v -> example.com/outside; Dir C:\Users\<user>\AppData\Local\Temp\TestStep5VendorEdges206261823\002\v, want C:\Users\<user>\AppData\Local\Temp\TestStep5VendorEdges206261823\001\src\example.com\outside
+        J-3|s|step 5 s a.go production-cgo0|mapped import target is not a standard library package|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo1|mapped import is not the standard library vendor path|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo1|mapped import not in the importer's Imports|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo1|mapped import of a non-standard importer|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s a.go production-cgo1|mapped import target directory differs|golang.org/x/c9/v -> example.com/outside; Dir C:\Users\<user>\AppData\Local\Temp\TestStep5VendorEdges206261823\002\v, want C:\Users\<user>\AppData\Local\Temp\TestStep5VendorEdges206261823\001\src\example.com\outside
+        J-3|s|step 5 s a.go production-cgo1|mapped import target is not a standard library package|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import is not the standard library vendor path|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import not in the importer's Imports|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import of a non-standard importer|golang.org/x/c9/v -> example.com/outside
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import target directory differs|golang.org/x/c9/v -> example.com/outside; Dir C:\Users\<user>\AppData\Local\Temp\TestStep5VendorEdges206261823\002\v, want C:\Users\<user>\AppData\Local\Temp\TestStep5VendorEdges206261823\001\src\example.com\outside
+        J-3|s|step 5 s c_cgo.go production-cgo1|mapped import target is not a standard library package|golang.org/x/c9/v -> example.com/outside
+--- FAIL: TestStep5VendorEdges (0.02s)
+    --- PASS: TestStep5VendorEdges/healthy (0.00s)
+    --- PASS: TestStep5VendorEdges/no_resolution_(before_the_fix) (0.00s)
+    --- PASS: TestStep5VendorEdges/ImportMap_without_the_source_path (0.00s)
+    --- PASS: TestStep5VendorEdges/item_1:_a_non-standard_importer (0.00s)
+    --- PASS: TestStep5VendorEdges/item_2:_not_vendor/_plus_the_source_path (0.00s)
+    --- PASS: TestStep5VendorEdges/item_3:_not_in_Imports (0.00s)
+    --- PASS: TestStep5VendorEdges/item_4:_not_listed (0.00s)
+    --- PASS: TestStep5VendorEdges/item_4:_listed_more_than_once (0.00s)
+    --- PASS: TestStep5VendorEdges/item_5:_not_Standard (0.00s)
+    --- PASS: TestStep5VendorEdges/item_5:_with_a_Module (0.00s)
+    --- PASS: TestStep5VendorEdges/item_6:_another_directory (0.00s)
+    --- PASS: TestStep5VendorEdges/item_6:_GOROOT_empty (0.00s)
+    --- FAIL: TestStep5VendorEdges/items_1_to_4_together (0.00s)
+    --- FAIL: TestStep5VendorEdges/items_1_and_4:_listed_more_than_once (0.00s)
+    --- FAIL: TestStep5VendorEdges/items_1_to_6_with_a_unique_target (0.00s)
+=== RUN   TestStep5MappingNotLent
+--- PASS: TestStep5MappingNotLent (0.01s)
+=== RUN   TestStep5OriginalRule
+--- PASS: TestStep5OriginalRule (0.00s)
+FAIL
+FAIL	github.com/XKHoshizora/specmetry/prototype/c9evidence/internal/cond	0.077s
+FAIL
+## exit 1
+# worktree after: 0 changed paths
+# finished: 2026-12-05T16:37:30Z
