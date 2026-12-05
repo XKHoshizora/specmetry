@@ -1,0 +1,286 @@
+﻿2026-12-03T14:00:07.1838955Z Current runner version: '2.338.2'
+2026-12-03T14:00:07.1855916Z ##[group]Runner Image Provisioner
+2026-12-03T14:00:07.1856457Z Hosted Compute Agent
+2026-12-03T14:00:07.1856794Z Version: 20261111.635
+2026-12-03T14:00:07.1857158Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T14:00:07.1857908Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T14:00:07.1858311Z Worker ID: {ef2884e3-5574-4d7e-ba85-5fc3952e8f04}
+2026-12-03T14:00:07.1858761Z Region: centralus
+2026-12-03T14:00:07.1859076Z Cloud: Azure
+2026-12-03T14:00:07.1859372Z ##[endgroup]
+2026-12-03T14:00:07.1860118Z ##[group]Operating System
+2026-12-03T14:00:07.1860480Z Microsoft Windows Server 2025
+2026-12-03T14:00:07.1860832Z 10.0.26100
+2026-12-03T14:00:07.1861126Z Datacenter
+2026-12-03T14:00:07.1861412Z ##[endgroup]
+2026-12-03T14:00:07.1861736Z ##[group]Runner Image
+2026-12-03T14:00:07.1862098Z Image: windows-2025-vs2026
+2026-12-03T14:00:07.1862506Z Version: 20261123.321.1
+2026-12-03T14:00:07.1863530Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-12-03T14:00:07.1864588Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-12-03T14:00:07.1865210Z ##[endgroup]
+2026-12-03T14:00:07.1865870Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T14:00:07.1867100Z Contents: read
+2026-12-03T14:00:07.1867452Z Metadata: read
+2026-12-03T14:00:07.1867765Z ##[endgroup]
+2026-12-03T14:00:07.1869005Z Secret source: Actions
+2026-12-03T14:00:07.1869538Z Cache mode: write
+2026-12-03T14:00:07.1869969Z Prepare workflow directory
+2026-12-03T14:00:07.2100105Z Prepare all required actions
+2026-12-03T14:00:07.2155706Z Getting action download info
+2026-12-03T14:00:07.5661114Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-03T14:00:07.6449499Z Download action repository 'actions/setup-go@v7.0.0' (SHA:b7ad1dad31e06c5925ef5d2fc7ad053ef454303e)
+2026-12-03T14:00:08.0115754Z Download action repository 'actions/download-artifact@v8.0.2' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-12-03T14:00:08.5297981Z Complete job name: Build with dashboard (windows-latest)
+2026-12-03T14:00:08.6876596Z ##[group]Run actions/checkout@v7.0.1
+2026-12-03T14:00:08.6877705Z with:
+2026-12-03T14:00:08.6878206Z   repository: XKHoshizora/specmetry
+2026-12-03T14:00:08.6882309Z   token: ***
+2026-12-03T14:00:08.6882808Z   ssh-strict: true
+2026-12-03T14:00:08.6883312Z   ssh-user: git
+2026-12-03T14:00:08.6883813Z   persist-credentials: true
+2026-12-03T14:00:08.6884361Z   clean: true
+2026-12-03T14:00:08.6884847Z   sparse-checkout-cone-mode: true
+2026-12-03T14:00:08.6885421Z   fetch-depth: 1
+2026-12-03T14:00:08.6885930Z   fetch-tags: false
+2026-12-03T14:00:08.6886424Z   show-progress: true
+2026-12-03T14:00:08.6886976Z   lfs: false
+2026-12-03T14:00:08.6887479Z   submodules: false
+2026-12-03T14:00:08.6888065Z   set-safe-directory: true
+2026-12-03T14:00:08.6888614Z   allow-unsafe-pr-checkout: false
+2026-12-03T14:00:08.6889323Z ##[endgroup]
+2026-12-03T14:00:08.7946090Z Syncing repository: XKHoshizora/specmetry
+2026-12-03T14:00:08.7947636Z ##[group]Getting Git version info
+2026-12-03T14:00:08.7948405Z Working directory is 'D:\a\specmetry\specmetry'
+2026-12-03T14:00:08.8352514Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T14:00:09.1380686Z git version 2.56.1.windows.1
+2026-12-03T14:00:09.1417631Z ##[endgroup]
+2026-12-03T14:00:09.1428550Z Temporarily overriding HOME='D:\a\_temp\afbe8ae7-0171-4ed9-a7d2-21692c1504c3' before making global git config changes
+2026-12-03T14:00:09.1435290Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T14:00:09.1435841Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\specmetry\specmetry
+2026-12-03T14:00:09.2023253Z Deleting the contents of 'D:\a\specmetry\specmetry'
+2026-12-03T14:00:09.2026613Z ##[group]Determining repository object format
+2026-12-03T14:00:09.2028825Z ##[endgroup]
+2026-12-03T14:00:09.2029222Z ##[group]Initializing the repository
+2026-12-03T14:00:09.2034829Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\specmetry\specmetry
+2026-12-03T14:00:09.2664627Z Initialized empty Git repository in D:/a/specmetry/specmetry/.git/
+2026-12-03T14:00:09.2698102Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/XKHoshizora/specmetry
+2026-12-03T14:00:09.3255361Z ##[endgroup]
+2026-12-03T14:00:09.3255989Z ##[group]Disabling automatic garbage collection
+2026-12-03T14:00:09.3264413Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-03T14:00:09.3501132Z ##[endgroup]
+2026-12-03T14:00:09.3501664Z ##[group]Setting up auth
+2026-12-03T14:00:09.3502105Z Removing SSH command configuration
+2026-12-03T14:00:09.3508447Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T14:00:09.3755712Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T14:00:10.6475566Z Removing HTTP extra header
+2026-12-03T14:00:10.6481567Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T14:00:10.6720738Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T14:00:11.0421422Z Removing includeIf entries pointing to credentials config files
+2026-12-03T14:00:11.0431280Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T14:00:11.0709809Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T14:00:11.4770119Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-6c8896f7-664e-4278-ab0f-69bcec812eea.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-03T14:00:11.5035364Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/specmetry/specmetry/.git.path D:\a\_temp\git-credentials-6c8896f7-664e-4278-ab0f-69bcec812eea.config
+2026-12-03T14:00:11.5279001Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/specmetry/specmetry/.git/worktrees/*.path D:\a\_temp\git-credentials-6c8896f7-664e-4278-ab0f-69bcec812eea.config
+2026-12-03T14:00:11.5632717Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6c8896f7-664e-4278-ab0f-69bcec812eea.config
+2026-12-03T14:00:11.5859744Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6c8896f7-664e-4278-ab0f-69bcec812eea.config
+2026-12-03T14:00:11.6103810Z ##[endgroup]
+2026-12-03T14:00:11.6104118Z ##[group]Fetching the repository
+2026-12-03T14:00:11.6112458Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ee7e99b5e8a0a43ef2350cc103315f76bb28f2ee:refs/remotes/pull/61/merge
+2026-12-03T14:00:14.7118797Z From https://github.com/XKHoshizora/specmetry
+2026-12-03T14:00:14.7119395Z  * [new ref]         ee7e99b5e8a0a43ef2350cc103315f76bb28f2ee -> pull/61/merge
+2026-12-03T14:00:14.7150234Z ##[endgroup]
+2026-12-03T14:00:14.7150592Z ##[group]Determining the checkout info
+2026-12-03T14:00:14.7150935Z ##[endgroup]
+2026-12-03T14:00:14.7163912Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-03T14:00:14.7696725Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-03T14:00:14.7963972Z ##[group]Checking out the ref
+2026-12-03T14:00:14.7977666Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/61/merge
+2026-12-03T14:00:15.0287612Z Note: switching to 'refs/remotes/pull/61/merge'.
+2026-12-03T14:00:15.0287944Z 
+2026-12-03T14:00:15.0288116Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T14:00:15.0288512Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T14:00:15.0288885Z state without impacting any branches by switching back to a branch.
+2026-12-03T14:00:15.0289099Z 
+2026-12-03T14:00:15.0289287Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T14:00:15.0289653Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T14:00:15.0289854Z 
+2026-12-03T14:00:15.0289967Z   git switch -c <new-branch-name>
+2026-12-03T14:00:15.0290369Z 
+2026-12-03T14:00:15.0291070Z Or undo this operation with:
+2026-12-03T14:00:15.0291263Z 
+2026-12-03T14:00:15.0291333Z   git switch -
+2026-12-03T14:00:15.0291410Z 
+2026-12-03T14:00:15.0291533Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T14:00:15.0291708Z 
+2026-12-03T14:00:15.0291924Z HEAD is now at ee7e99b Merge a6d20af09150810bca2d9052e3462e13af6714bd into afaa7ca0fe893f6dda0388b6f34a3a381d0fcdcb
+2026-12-03T14:00:15.0400142Z ##[endgroup]
+2026-12-03T14:00:15.0765831Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-03T14:00:15.0994948Z ee7e99b5e8a0a43ef2350cc103315f76bb28f2ee
+2026-12-03T14:00:15.1339174Z ##[group]Run actions/setup-go@v7.0.0
+2026-12-03T14:00:15.1339359Z with:
+2026-12-03T14:00:15.1339475Z   go-version-file: go.mod
+2026-12-03T14:00:15.1339593Z   check-latest: false
+2026-12-03T14:00:15.1340873Z   token: ***
+2026-12-03T14:00:15.1340978Z   cache: true
+2026-12-03T14:00:15.1341081Z ##[endgroup]
+2026-12-03T14:00:15.2287523Z Setup go version spec 1.27
+2026-12-03T14:00:15.2459934Z Found in cache @ C:\hostedtoolcache\windows\go\1.27.4\x64
+2026-12-03T14:00:15.2462542Z Added go to the path
+2026-12-03T14:00:15.2464355Z Successfully set up Go version 1.27
+2026-12-03T14:00:16.6762766Z [command]C:\hostedtoolcache\windows\go\1.27.4\x64\bin\go.exe env GOCACHE
+2026-12-03T14:00:16.6792953Z [command]C:\hostedtoolcache\windows\go\1.27.4\x64\bin\go.exe env GOMODCACHE
+2026-12-03T14:00:16.6927331Z C:\Users\runneradmin\AppData\Local\go-build
+2026-12-03T14:00:16.6946703Z C:\Users\runneradmin\go\pkg\mod
+2026-12-03T14:00:16.9324402Z Cache hit for: setup-go-Windows-x64-go-1.27.4-d500be2fdb7c6644956368c3ebb260dbfbaddca601a062d7947310e1fd544c2b
+2026-12-03T14:00:18.4960351Z Received 133125438 of 133125438 (100.0%), 90.2 MBs/sec
+2026-12-03T14:00:18.4962218Z Cache Size: ~127 MB (133125438 B)
+2026-12-03T14:00:18.5053363Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/bea0e474-649a-4c84-bb10-903b5553998c/cache.tzst -P -C D:/a/specmetry/specmetry --force-local --use-compress-program "zstd -d"
+2026-12-03T14:00:30.6352750Z Cache restored successfully
+2026-12-03T14:00:30.6434693Z Cache restored from key: setup-go-Windows-x64-go-1.27.4-d500be2fdb7c6644956368c3ebb260dbfbaddca601a062d7947310e1fd544c2b
+2026-12-03T14:00:30.6457454Z go version go1.27.4 windows/amd64
+2026-12-03T14:00:30.6457594Z 
+2026-12-03T14:00:30.6457816Z ##[group]go env
+2026-12-03T14:00:31.6284820Z set AR=ar
+2026-12-03T14:00:31.6284990Z set CC=gcc
+2026-12-03T14:00:31.6285134Z set CGO_CFLAGS=-O2 -g
+2026-12-03T14:00:31.6285324Z set CGO_CPPFLAGS=
+2026-12-03T14:00:31.6285496Z set CGO_CXXFLAGS=-O2 -g
+2026-12-03T14:00:31.6285661Z set CGO_ENABLED=1
+2026-12-03T14:00:31.6285770Z set CGO_FFLAGS=-O2 -g
+2026-12-03T14:00:31.6285889Z set CGO_LDFLAGS=-O2 -g
+2026-12-03T14:00:31.6286232Z set CXX=g++
+2026-12-03T14:00:31.6286334Z set GCCGO=gccgo
+2026-12-03T14:00:31.6286441Z set GO111MODULE=
+2026-12-03T14:00:31.6286542Z set GOAMD64=v1
+2026-12-03T14:00:31.6286644Z set GOARCH=amd64
+2026-12-03T14:00:31.6286748Z set GOAUTH=netrc
+2026-12-03T14:00:31.6287095Z set GOBIN=C:\Users\runneradmin\go\bin
+2026-12-03T14:00:31.6287290Z set GOCACHE=C:\Users\runneradmin\AppData\Local\go-build
+2026-12-03T14:00:31.6287506Z set GOCACHEPROG=
+2026-12-03T14:00:31.6287668Z set GODEBUG=
+2026-12-03T14:00:31.6287808Z set GOENV=C:\Users\runneradmin\AppData\Roaming\go\env
+2026-12-03T14:00:31.6287982Z set GOEXE=.exe
+2026-12-03T14:00:31.6288086Z set GOEXPERIMENT=
+2026-12-03T14:00:31.6288202Z set GOFIPS140=off
+2026-12-03T14:00:31.6288308Z set GOFLAGS=
+2026-12-03T14:00:31.6288749Z set GOGCCFLAGS=-m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=C:\Users\RUNNER~1\AppData\Local\Temp\go-build3693412820=/tmp/go-build -gno-record-gcc-switches
+2026-12-03T14:00:31.6289165Z set GOHOSTARCH=amd64
+2026-12-03T14:00:31.6289304Z set GOHOSTOS=windows
+2026-12-03T14:00:31.6289415Z set GOINSECURE=
+2026-12-03T14:00:31.6289537Z set GOMOD=D:\a\specmetry\specmetry\go.mod
+2026-12-03T14:00:31.6289712Z set GOMODCACHE=C:\Users\runneradmin\go\pkg\mod
+2026-12-03T14:00:31.6289872Z set GONOPROXY=
+2026-12-03T14:00:31.6289973Z set GONOSUMDB=
+2026-12-03T14:00:31.6290083Z set GOOS=windows
+2026-12-03T14:00:31.6290214Z set GOPACKAGESDRIVER=
+2026-12-03T14:00:31.6290371Z set GOPATH=C:\Users\runneradmin\go
+2026-12-03T14:00:31.6290579Z set GOPRIVATE=
+2026-12-03T14:00:31.6290730Z set GOPROXY=https://proxy.golang.org,direct
+2026-12-03T14:00:31.6290923Z set GOROOT=C:\hostedtoolcache\windows\go\1.27.4\x64
+2026-12-03T14:00:31.6291096Z set GOSUMDB=sum.golang.org
+2026-12-03T14:00:31.6291227Z set GOTELEMETRY=local
+2026-12-03T14:00:31.6292796Z set GOTELEMETRYDIR=C:\Users\runneradmin\AppData\Roaming\go\telemetry
+2026-12-03T14:00:31.6293049Z set GOTMPDIR=
+2026-12-03T14:00:31.6293152Z set GOTOOLCHAIN=local
+2026-12-03T14:00:31.6293343Z set GOTOOLDIR=C:\hostedtoolcache\windows\go\1.27.4\x64\pkg\tool\windows_amd64
+2026-12-03T14:00:31.6293544Z set GOVCS=
+2026-12-03T14:00:31.6293644Z set GOVERSION=go1.27.4
+2026-12-03T14:00:31.6293752Z set GOWORK=
+2026-12-03T14:00:31.6293865Z set PKG_CONFIG=pkg-config
+2026-12-03T14:00:31.6293955Z 
+2026-12-03T14:00:31.6294235Z ##[endgroup]
+2026-12-03T14:00:31.6553488Z ##[group]Run actions/download-artifact@v8.0.2
+2026-12-03T14:00:31.6553715Z with:
+2026-12-03T14:00:31.6553824Z   name: web-dist
+2026-12-03T14:00:31.6553933Z   path: web/dist
+2026-12-03T14:00:31.6554043Z   merge-multiple: false
+2026-12-03T14:00:31.6554172Z   repository: XKHoshizora/specmetry
+2026-12-03T14:00:31.6554309Z   run-id: 47121469533
+2026-12-03T14:00:31.6554427Z   skip-decompress: false
+2026-12-03T14:00:31.6554549Z   digest-mismatch: error
+2026-12-03T14:00:31.6554666Z env:
+2026-12-03T14:00:31.6554764Z   GOTOOLCHAIN: local
+2026-12-03T14:00:31.6554874Z ##[endgroup]
+2026-12-03T14:00:31.7692879Z Downloading single artifact
+2026-12-03T14:00:31.9523943Z Preparing to download the following artifacts:
+2026-12-03T14:00:31.9524578Z - web-dist (ID: 15729337229, Size: 68767, Expected Digest: sha256:5b4cf3df947ffccc53ee18d9752e3a93d2af7ff6623c424a5c889cc2374c2c69)
+2026-12-03T14:00:32.2737887Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/69fc8243-0bc2-8894-b2bc-73b4e691e463/workflow-job-run-11af22f4-54f0-5ff1-9241-36f52f20c0bc/artifacts/5b59d589d5d286a90cf314de21f09e663f8bcab8d17934bff116865e809d654a.zip
+2026-12-03T14:00:32.2739243Z Starting download of artifact to: D:\a\specmetry\specmetry\web\dist
+2026-12-03T14:00:32.4154427Z (node:5672) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-03T14:00:32.4154942Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T14:00:32.4717083Z SHA256 digest of downloaded artifact is 5b4cf3df947ffccc53ee18d9752e3a93d2af7ff6623c424a5c889cc2374c2c69
+2026-12-03T14:00:32.4717740Z Artifact download completed successfully.
+2026-12-03T14:00:32.4717923Z Total of 1 artifact(s) downloaded
+2026-12-03T14:00:32.4718081Z Download artifact has finished successfully
+2026-12-03T14:00:32.4960520Z ##[group]Run go build -o dist/specmetry$(go env GOEXE) ./cmd/specmetry
+2026-12-03T14:00:32.4960863Z [36;1mgo build -o dist/specmetry$(go env GOEXE) ./cmd/specmetry[0m
+2026-12-03T14:00:32.4971338Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:00:32.4971550Z env:
+2026-12-03T14:00:32.4971664Z   GOTOOLCHAIN: local
+2026-12-03T14:00:32.4971780Z ##[endgroup]
+2026-12-03T14:00:41.8592852Z ##[group]Run go test -count=1 ./web/
+2026-12-03T14:00:41.8593073Z [36;1mgo test -count=1 ./web/[0m
+2026-12-03T14:00:42.0508994Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T14:00:42.0509198Z env:
+2026-12-03T14:00:42.0509315Z   GOTOOLCHAIN: local
+2026-12-03T14:00:42.0509435Z ##[endgroup]
+2026-12-03T14:00:45.0224914Z ok  	github.com/XKHoshizora/specmetry/web	0.016s
+2026-12-03T14:00:45.1410819Z ##[group]Run bin=dist/specmetry$(go env GOEXE)
+2026-12-03T14:00:45.1411065Z [36;1mbin=dist/specmetry$(go env GOEXE)[0m
+2026-12-03T14:00:45.1411238Z [36;1m"$bin" version | tee version.txt[0m
+2026-12-03T14:00:45.1411423Z [36;1mgrep -q "dashboard:       embedded" version.txt[0m
+2026-12-03T14:00:45.1411596Z [36;1m"$bin" doctor[0m
+2026-12-03T14:00:45.1411719Z [36;1mtest ! -e "$SPECMETRY_HOME"[0m
+2026-12-03T14:00:45.1419949Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T14:00:45.1420163Z env:
+2026-12-03T14:00:45.1420267Z   GOTOOLCHAIN: local
+2026-12-03T14:00:45.1420395Z   SPECMETRY_HOME: D:\a\_temp/specmetry-home
+2026-12-03T14:00:45.1420539Z ##[endgroup]
+2026-12-03T14:00:45.2224399Z specmetry 0.0.0-dev
+2026-12-03T14:00:45.2224744Z commit:          ee7e99b5e8a0a43ef2350cc103315f76bb28f2ee
+2026-12-03T14:00:45.2225030Z go:              go1.27.4
+2026-12-03T14:00:45.2225220Z platform:        windows/amd64
+2026-12-03T14:00:45.2225434Z database schema: v9
+2026-12-03T14:00:45.2225570Z dashboard:       embedded
+2026-12-03T14:00:45.3276050Z [info] data directory  D:\a\_temp\specmetry-home (from SPECMETRY_HOME) does not exist yet; it is created on first use
+2026-12-03T14:00:45.3276644Z [ok]   git             git version 2.56.1.windows.1
+2026-12-03T14:00:45.3453914Z Post job cleanup.
+2026-12-03T14:00:45.4789960Z [command]C:\hostedtoolcache\windows\go\1.27.4\x64\bin\go.exe env GOMODCACHE
+2026-12-03T14:00:45.4832926Z [command]C:\hostedtoolcache\windows\go\1.27.4\x64\bin\go.exe env GOCACHE
+2026-12-03T14:00:45.4967702Z C:\Users\runneradmin\go\pkg\mod
+2026-12-03T14:00:45.4983750Z C:\Users\runneradmin\AppData\Local\go-build
+2026-12-03T14:00:45.4999228Z Cache hit occurred on the primary key setup-go-Windows-x64-go-1.27.4-d500be2fdb7c6644956368c3ebb260dbfbaddca601a062d7947310e1fd544c2b, not saving cache.
+2026-12-03T14:00:45.5207833Z Post job cleanup.
+2026-12-03T14:00:45.6297268Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T14:00:45.6537167Z git version 2.56.1.windows.1
+2026-12-03T14:00:45.6583328Z Temporarily overriding HOME='D:\a\_temp\5fb65072-72e5-4a2d-bf3f-875e266d9bc1' before making global git config changes
+2026-12-03T14:00:45.6583787Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T14:00:45.6590038Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\specmetry\specmetry
+2026-12-03T14:00:45.6906746Z Removing SSH command configuration
+2026-12-03T14:00:45.6918411Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T14:00:45.7210433Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T14:00:46.1285486Z Removing HTTP extra header
+2026-12-03T14:00:46.1293430Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T14:00:46.1586593Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T14:00:46.5611113Z Removing includeIf entries pointing to credentials config files
+2026-12-03T14:00:46.5619995Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T14:00:46.5850876Z includeif.gitdir:D:/a/specmetry/specmetry/.git.path
+2026-12-03T14:00:46.5851311Z includeif.gitdir:D:/a/specmetry/specmetry/.git/worktrees/*.path
+2026-12-03T14:00:46.5851632Z includeif.gitdir:/github/workspace/.git.path
+2026-12-03T14:00:46.5851962Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T14:00:46.5885077Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/specmetry/specmetry/.git.path
+2026-12-03T14:00:46.6112333Z D:\a\_temp\git-credentials-6c8896f7-664e-4278-ab0f-69bcec812eea.config
+2026-12-03T14:00:46.6144444Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/specmetry/specmetry/.git.path D\:\\a\\_temp\\git\-credentials\-6c8896f7\-664e\-4278\-ab0f\-69bcec812eea\.config
+2026-12-03T14:00:46.6471889Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/specmetry/specmetry/.git/worktrees/*.path
+2026-12-03T14:00:46.6718370Z D:\a\_temp\git-credentials-6c8896f7-664e-4278-ab0f-69bcec812eea.config
+2026-12-03T14:00:46.6756394Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/specmetry/specmetry/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-6c8896f7\-664e\-4278\-ab0f\-69bcec812eea\.config
+2026-12-03T14:00:46.7021502Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-03T14:00:46.7248825Z /github/runner_temp/git-credentials-6c8896f7-664e-4278-ab0f-69bcec812eea.config
+2026-12-03T14:00:46.7281350Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-6c8896f7\-664e\-4278\-ab0f\-69bcec812eea\.config
+2026-12-03T14:00:46.7538492Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T14:00:46.7769856Z /github/runner_temp/git-credentials-6c8896f7-664e-4278-ab0f-69bcec812eea.config
+2026-12-03T14:00:46.7801872Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-6c8896f7\-664e\-4278\-ab0f\-69bcec812eea\.config
+2026-12-03T14:00:46.8077572Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T14:00:47.2173548Z Removing credentials config 'D:\a\_temp\git-credentials-6c8896f7-664e-4278-ab0f-69bcec812eea.config'
+2026-12-03T14:00:47.2329019Z Cleaning up orphan processes
