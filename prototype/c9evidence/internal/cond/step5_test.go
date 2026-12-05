@@ -67,6 +67,11 @@ func TestStep5VendorEdges(t *testing.T) {
 	}
 	other := filepath.Join(t.TempDir(), "v")
 	uDir := filepath.Join(goroot, "src", "vendor", "golang.org", "x", "c9", "u")
+	// Review 160 B-159-1-R (tool record §15.3, R-B′): a target outside the
+	// standard library.
+	const out = "example.com/outside"
+	dOut := s5Raw + " -> " + out
+	outRes := func() *Resolution { return &Resolution{ImportMap: map[string]string{s5Raw: out}} }
 	cases := []struct {
 		name   string
 		kind   Kind
@@ -101,6 +106,26 @@ func TestStep5VendorEdges(t *testing.T) {
 		{name: "item 6: GOROOT empty", res: healthyRes(), table: healthyTable(), goroot: "",
 			want: s5Want("s", [2]string{"mapped import target directory differs",
 				d + "; Dir " + vendorDir + ", want " + filepath.Join("src", filepath.FromSlash(s5Vendor))})},
+		// B-159-1-R: a non-standard importer does not cut the edge's other
+		// checks short. With no unique target, items 5 and 6 are not
+		// judged; with one, they are, whatever failed before.
+		{name: "items 1 to 4 together", kind: XSys, res: outRes(), table: map[string]Listed{}, goroot: goroot,
+			want: s5Want("s",
+				[2]string{"mapped import of a non-standard importer", dOut},
+				[2]string{"mapped import is not the standard library vendor path", dOut},
+				[2]string{"mapped import not in the importer's Imports", dOut},
+				[2]string{"mapped import target not listed", dOut})},
+		{name: "items 1 and 4: listed more than once", kind: XSys, res: healthyRes(), table: map[string]Listed{s5Vendor: {Duplicate: true}}, goroot: goroot,
+			want: s5Want("s",
+				[2]string{"mapped import of a non-standard importer", d},
+				[2]string{"mapped import target listed more than once", d})},
+		{name: "items 1 to 6 with a unique target", kind: XSys, res: outRes(), table: map[string]Listed{out: {HasModule: true, Dir: other}}, goroot: goroot,
+			want: s5Want("s",
+				[2]string{"mapped import of a non-standard importer", dOut},
+				[2]string{"mapped import is not the standard library vendor path", dOut},
+				[2]string{"mapped import not in the importer's Imports", dOut},
+				[2]string{"mapped import target is not a standard library package", dOut},
+				[2]string{"mapped import target directory differs", dOut + "; Dir " + other + ", want " + filepath.Join(goroot, "src", filepath.FromSlash(out))})},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

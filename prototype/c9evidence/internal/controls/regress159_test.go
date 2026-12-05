@@ -197,26 +197,61 @@ func r159J3(item, file, condition, kind, detail string) string {
 
 func r159Compare(t *testing.T, got, want []string) {
 	t.Helper()
-	if strings.Join(got, "\n") == strings.Join(want, "\n") {
-		return
+	for _, d := range r159Diff(got, want) {
+		t.Error(d)
 	}
-	gs, ws := map[string]bool{}, map[string]bool{}
-	for _, g := range got {
-		gs[g] = true
+}
+
+// r159Diff compares two line lists as sorted sequences (Review 160
+// N-160-1): an order-only difference is none, and every other difference,
+// a repeated line included, is reported, one message per line whose count
+// differs.
+func r159Diff(got, want []string) []string {
+	g := append([]string(nil), got...)
+	w := append([]string(nil), want...)
+	sort.Strings(g)
+	sort.Strings(w)
+	same := len(g) == len(w)
+	for i := 0; same && i < len(g); i++ {
+		same = g[i] == w[i]
 	}
-	for _, w := range want {
-		ws[w] = true
+	if same {
+		return nil
 	}
-	for _, g := range got {
-		if !ws[g] {
-			t.Errorf("unexpected: %s", g)
+	count := map[string][2]int{}
+	for _, x := range g {
+		c := count[x]
+		c[0]++
+		count[x] = c
+	}
+	for _, x := range w {
+		c := count[x]
+		c[1]++
+		count[x] = c
+	}
+	lines := make([]string, 0, len(count))
+	for x := range count {
+		lines = append(lines, x)
+	}
+	sort.Strings(lines)
+	var out []string
+	for _, x := range lines {
+		switch c := count[x]; {
+		case c[0] == c[1]:
+		case c[1] == 0:
+			out = append(out, fmt.Sprintf("unexpected (%d): %s", c[0], x))
+		case c[0] == 0:
+			out = append(out, fmt.Sprintf("missing (%d):    %s", c[1], x))
+		default:
+			out = append(out, fmt.Sprintf("count %d, want %d: %s", c[0], c[1], x))
 		}
 	}
-	for _, w := range want {
-		if !gs[w] {
-			t.Errorf("missing:    %s", w)
-		}
+	if len(out) == 0 {
+		// Sorted sequences that differ always differ in some count; never
+		// pass a difference silently.
+		out = append(out, "the sorted line sequences differ")
 	}
+	return out
 }
 
 func r159Config(t *testing.T, e *Env, i int) spec.Config {
