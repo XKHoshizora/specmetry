@@ -280,14 +280,18 @@ func edge5(in Input, p *Pkg, imp string, cgo bool) []problem {
 }
 
 // vendorEdge checks a mapped import (source path imp, resolved path to):
-// every condition that does not hold is its own failure.
+// every condition that does not hold is its own failure, and a failed
+// condition does not stop the checks after it (Review 160 B-159-1-R). Only
+// a target that is not listed exactly once ends the checks, since items 5
+// and 6 are about that one target.
 func vendorEdge(in Input, p *Pkg, imp, to string) []problem {
 	d := imp + " -> " + to
-	if p.Kind != Std {
-		// cmd/go rewrites only standard library importers' imports.
-		return []problem{{"mapped import of a non-standard importer", d}}
-	}
 	var out []problem
+	if p.Kind != Std {
+		// cmd/go rewrites only standard library importers' imports, so the
+		// edge cannot hold; the other conditions are still checked.
+		out = append(out, problem{"mapped import of a non-standard importer", d})
+	}
 	if to != "vendor/"+imp {
 		out = append(out, problem{"mapped import is not the standard library vendor path", d})
 	}
