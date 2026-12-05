@@ -73,3 +73,47 @@
 - 这只说明这次真实输出中的解析关系满足修复所要求的身份核对。它不经过 B5 或条件检查，不涉及哪些文件在生产变体中编入，不是新的正式取证，也不追认那次运行有效。
 
 `SHA256SUMS` 是每个目录中文件的 SHA-256，对提交的字节计算。
+
+## local-3：B-159-1-R 回归先行的代码点（Review 160；登记见 review-resolution §217 与工具实现记录 §15）
+
+以下两节在 2026-12-06 追加，以上各节不变。
+
+代码点 `794fea81cdabc4b311500a4a5155df71f6228e2f`，树 `0352d1546927bec47ad6b6e627d61417cb9cdb6d`，工具模块子树 `af6b358db46f143b27a89555bae68f1e490df9fc`。只改了测试：R-A′、R-B′、`r159Compare` 与比较器的对照。生产代码与 `a6d20af` 相同。
+
+| 文件 | 命令 | 结果 |
+|---|---|---|
+| `windows-r160-before.log` | `go test -count=1 -v -run 'TestR159\|TestR160\|TestStep5' ./internal/controls/ ./internal/cond/` | 退出 1。只有 `TestR160XSysCombined` 与 R-B′ 的三个子测试失败，其余都 PASS |
+
+- 结果与 §15.3 中“修复之前的预测”一致：
+  - R-A′ 只缺同一条边的 3 条诊断（第 2、3 项与“目标没有列出”），没有多出的行；
+  - R-B′ 的每条边都只有第 1 项；
+  - 既有的 R-A 改用严格比较器之后仍全部通过，比较器的对照也通过。
+- 在提交这个代码点之前，同一份测试内容在本机试跑过一次，用来确认夹具能走通。结果与这里相同，之后测试没有改动。
+
+## local-4：B-159-1-R 修复的代码点
+
+代码点 `bc5e37d34162fa65e4ff6a97ed70f23fbb395569`，树 `90e89bbc27cff8aac5673a282e768f19b1c766a0`，工具模块子树 `1855c2f12e8e1f42ff5bd7bf7dcf2444f44e485b`。
+
+| 文件 | 命令 | 结果 |
+|---|---|---|
+| `windows-targeted.log` | 与 local-3 相同的定向测试 | 退出 0；12 个顶层测试与 15 个子测试都 PASS |
+| `windows-unit.log` | `go test -count=1 -v ./...`（Windows 原生） | 退出 0。PASS：顶层 249 条、子测试 316 条；0 条 FAIL；6 条 SKIP 与 local-2 相同 |
+| `windows-static.log` | 与 local-2 相同的静态检查 | 每一步都退出 0；`gofmt -l` 没有输出 |
+| `wsl-linux.log` | 交叉编译的 linux/amd64 测试二进制在 WSL（内核 6.18.33.2-microsoft-standard-WSL2）中逐包运行 | 14 个包都退出 0。PASS：顶层 254 条、子测试 317 条；没有 FAIL 或 SKIP。顶层测试的集合与 Windows 相同 |
+
+- 与 local-2 相比：
+  - 顶层多了 `TestR160XSysCombined` 与 `TestR160CompareStrict`；
+  - 子测试多了 R-B′ 的 3 个；
+  - 其余顶层测试的集合相同。
+- 每一项都只运行了一次，没有重跑。WSL 的脚本沿用 local-2 第四次的写法，只改了临时目录的名字。
+
+**脱敏副本**（规则与 local-2 相同：`C:\Users\<本机用户名>\` 替换为 `C:\Users\<user>\`，其余字节不变；原始日志只保存在本机的临时目录中，不提交）：
+
+| 文件 | 替换 | 原始 | 提交的副本 |
+|---|---|---|---|
+| `local-3/windows-r160-before.log` | 6 处（R-B′ 预期中目标目录的临时路径） | 10504 字节，`8f71a95cdf501d8446db8cf0021af1314065faf64d5f2d80aff15420184dc12d` | 10510 字节，`e3877daf1b801ce32e177c50ff6a2986dc05123aa1adc195243e15338416e8ac` |
+| `local-4/windows-unit.log` | 3 处（与 local-2 相同的两行符号链接权限提示） | 66790 字节，`07cfc93abe27cda2af2c7044237d08dab7eed10878b7144db8c5bcd882d0e8b7` | 66793 字节，`c09d148b47d8648b14b16250d8d0605ef162a5ea7b979bdfe922509af44363b5` |
+
+local-4 的其余三份日志没有本机用户的路径，按原样提交。
+
+修复之前，旧 HEAD `a6d20af` 上常规 CI 的材料，见 [wp2.5-c9-b159-ci](../wp2.5-c9-b159-ci/README.md)。

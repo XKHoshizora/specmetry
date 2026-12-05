@@ -1,0 +1,71 @@
+# command: go test -count=1 -v -run 'TestR159|TestR160|TestStep5' ./internal/controls/ ./internal/cond/
+# env: GOTOOLCHAIN=local GOPROXY=off GOWORK=off GOFLAGS=
+# toolchain: go.exe of toolchain@v0.0.1-go1.27.3.windows-amd64 (module cache)
+# toolchain sha256: 83b7ba66215e696414fa49462d0db2da4f4cf15c7bebd42f0b189fa04866999d
+# go version: go version go1.27.3 windows/amd64
+# HEAD: bc5e37d34162fa65e4ff6a97ed70f23fbb395569
+# tree: 90e89bbc27cff8aac5673a282e768f19b1c766a0
+# tool module subtree: 1855c2f12e8e1f42ff5bd7bf7dcf2444f44e485b
+# worktree before: 0 changed paths
+# started: 2026-12-05T16:37:51Z
+=== RUN   TestR159H1H2Healthy
+--- PASS: TestR159H1H2Healthy (0.10s)
+=== RUN   TestR159N1AnotherPackage
+--- PASS: TestR159N1AnotherPackage (0.03s)
+=== RUN   TestR159N2AnotherConfiguration
+--- PASS: TestR159N2AnotherConfiguration (0.05s)
+=== RUN   TestR159N3ThirdPartyTarget
+--- PASS: TestR159N3ThirdPartyTarget (0.09s)
+=== RUN   TestR159N4MissingTarget
+--- PASS: TestR159N4MissingTarget (0.03s)
+=== RUN   TestR159N5TargetIdentity
+--- PASS: TestR159N5TargetIdentity (0.03s)
+=== RUN   TestR159N6RealThirdParty
+--- PASS: TestR159N6RealThirdParty (0.03s)
+=== RUN   TestR160XSysCombined
+--- PASS: TestR160XSysCombined (0.03s)
+=== RUN   TestR160CompareStrict
+--- PASS: TestR160CompareStrict (0.00s)
+PASS
+ok  	github.com/XKHoshizora/specmetry/prototype/c9evidence/internal/controls	2.081s
+=== RUN   TestStep5VendorEdges
+=== RUN   TestStep5VendorEdges/healthy
+=== RUN   TestStep5VendorEdges/no_resolution_(before_the_fix)
+=== RUN   TestStep5VendorEdges/ImportMap_without_the_source_path
+=== RUN   TestStep5VendorEdges/item_1:_a_non-standard_importer
+=== RUN   TestStep5VendorEdges/item_2:_not_vendor/_plus_the_source_path
+=== RUN   TestStep5VendorEdges/item_3:_not_in_Imports
+=== RUN   TestStep5VendorEdges/item_4:_not_listed
+=== RUN   TestStep5VendorEdges/item_4:_listed_more_than_once
+=== RUN   TestStep5VendorEdges/item_5:_not_Standard
+=== RUN   TestStep5VendorEdges/item_5:_with_a_Module
+=== RUN   TestStep5VendorEdges/item_6:_another_directory
+=== RUN   TestStep5VendorEdges/item_6:_GOROOT_empty
+=== RUN   TestStep5VendorEdges/items_1_to_4_together
+=== RUN   TestStep5VendorEdges/items_1_and_4:_listed_more_than_once
+=== RUN   TestStep5VendorEdges/items_1_to_6_with_a_unique_target
+--- PASS: TestStep5VendorEdges (0.01s)
+    --- PASS: TestStep5VendorEdges/healthy (0.00s)
+    --- PASS: TestStep5VendorEdges/no_resolution_(before_the_fix) (0.00s)
+    --- PASS: TestStep5VendorEdges/ImportMap_without_the_source_path (0.00s)
+    --- PASS: TestStep5VendorEdges/item_1:_a_non-standard_importer (0.00s)
+    --- PASS: TestStep5VendorEdges/item_2:_not_vendor/_plus_the_source_path (0.00s)
+    --- PASS: TestStep5VendorEdges/item_3:_not_in_Imports (0.00s)
+    --- PASS: TestStep5VendorEdges/item_4:_not_listed (0.00s)
+    --- PASS: TestStep5VendorEdges/item_4:_listed_more_than_once (0.00s)
+    --- PASS: TestStep5VendorEdges/item_5:_not_Standard (0.00s)
+    --- PASS: TestStep5VendorEdges/item_5:_with_a_Module (0.00s)
+    --- PASS: TestStep5VendorEdges/item_6:_another_directory (0.00s)
+    --- PASS: TestStep5VendorEdges/item_6:_GOROOT_empty (0.00s)
+    --- PASS: TestStep5VendorEdges/items_1_to_4_together (0.00s)
+    --- PASS: TestStep5VendorEdges/items_1_and_4:_listed_more_than_once (0.00s)
+    --- PASS: TestStep5VendorEdges/items_1_to_6_with_a_unique_target (0.00s)
+=== RUN   TestStep5MappingNotLent
+--- PASS: TestStep5MappingNotLent (0.01s)
+=== RUN   TestStep5OriginalRule
+--- PASS: TestStep5OriginalRule (0.00s)
+PASS
+ok  	github.com/XKHoshizora/specmetry/prototype/c9evidence/internal/cond	0.710s
+## exit 0
+# worktree after: 0 changed paths
+# finished: 2026-12-05T16:37:55Z
